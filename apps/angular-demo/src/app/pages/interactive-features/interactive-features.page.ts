@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   CodeViewerComponent,
   CodeViewerLanguage,
@@ -16,6 +16,7 @@ import { CommentFormComponent } from '../../components/comment-form.component';
   selector: 'app-interactive-features',
   imports: [CodeViewerComponent],
   templateUrl: './interactive-features.page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class InteractiveFeaturesPage {

@@ -2,11 +2,11 @@
   "name": "@ngeenx/nx-angular-code-viewer",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/common": "catalog:",
-    "@angular/core": "catalog:",
-    "@angular/platform-browser": "catalog:",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
     "@ngeenx/nx-code-viewer-utils": "*",
-    "shiki": "catalog:",
+    "shiki": "^3.0.0 || ^4.0.0",
     "tippy.js": "^6.0.0"
   },
   "peerDependenciesMeta": {

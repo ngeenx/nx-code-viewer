@@ -28,7 +28,6 @@
 			"plugin": "@nx/vite/plugin",
 			"options": {
 				"buildTargetName": "build",
-				"testTargetName": "vite:test",
 				"serveTargetName": "serve",
 				"devTargetName": "dev",
 				"previewTargetName": "preview",
@@ -36,6 +35,12 @@
 				"typecheckTargetName": "typecheck",
 				"buildDepsTargetName": "build-deps",
 				"watchDepsTargetName": "watch-deps"
+			}
+		},
+		{
+			"plugin": "@nx/vitest",
+			"options": {
+				"testTargetName": "vite:test"
 			}
 		},
 		{
@@ -56,10 +61,7 @@
 		},
 		"@nx/eslint:lint": {
 			"cache": true,
-			"inputs": [
-				"default",
-				"{workspaceRoot}/eslint.config.mjs"
-			]
+			"inputs": ["default", "{workspaceRoot}/eslint.config.mjs"]
 		},
 		"@nx/vitest:test": {
 			"cache": true,

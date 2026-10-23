@@ -1,15 +1,16 @@
 {
-  "extends": "../tsconfig.json",
-  "compilerOptions": {
-    "emitDecoratorMetadata": true,
-    "moduleResolution": "bundler"
-  },
-  "exclude": ["../**/*.spec.ts"],
-  "include": [
-    "../src/**/*.stories.ts",
-    "../src/**/*.stories.js",
-    "*.js",
-    "*.ts",
-    "preview.ts.template"
-  ]
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"emitDecoratorMetadata": true,
+		"moduleResolution": "bundler",
+		"ignoreDeprecations": "6.0"
+	},
+	"exclude": ["../**/*.spec.ts"],
+	"include": [
+		"../src/**/*.stories.ts",
+		"../src/**/*.stories.js",
+		"*.js",
+		"*.ts",
+		"preview.ts.template"
+	]
 }

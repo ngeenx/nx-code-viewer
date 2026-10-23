@@ -1,3 +1,6 @@
+# pnpm 11 removed onlyBuiltDependencies and ignoredBuiltDependencies, so this
+# map is the only list pnpm reads. With strictDepBuilds on, a new package that
+# ships a build script and is not listed here fails the install.
 allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
@@ -26,11 +29,25 @@ overrides:
   '@crylith/shell-core': link:../nx-unidocs/packages/shell/core
   '@crylith/theme-default': link:../nx-unidocs/packages/theme-default
   '@crylith/ui-angular': link:../nx-unidocs/packages/ui/angular/dist
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - '@swc/core'
-  - esbuild
-  - lmdb
-  - msgpackr-extract
-  - nx
-  - unrs-resolver
+
+# Supply chain install policy, matching nx-unidocs and ngeen-platform. Setting
+# the release age explicitly also turns minimumReleaseAgeStrict on, so a
+# version that is too new fails the install instead of being swapped silently.
+minimumReleaseAge: 10080 # 7 days, in minutes
+
+# Refuses a version whose publish trust is weaker than an earlier version of
+# the same package, the pattern of a stolen token publish.
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 525600 # 1 year, in minutes
+
+# Transitive dependencies may only come from the registry.
+blockExoticSubdeps: true
+
+# A dependency with a build script that is not listed in allowBuilds fails
+# the install instead of being skipped with a warning.
+strictDepBuilds: true
+
+# pnpm 11 defaults verifyDepsBeforeRun to install, which re-links the
+# link: overrides and rewrites the lockfile on every pnpm run. Install
+# explicitly instead.
+verifyDepsBeforeRun: false

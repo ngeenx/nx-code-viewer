@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   DiffViewerComponent,
   DiffViewMode,
@@ -12,6 +12,7 @@ import { ThemeService } from '../../services/theme.service';
   selector: 'app-diff-viewer',
   imports: [DiffViewerComponent],
   templateUrl: './diff-viewer.page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class DiffViewerPage {

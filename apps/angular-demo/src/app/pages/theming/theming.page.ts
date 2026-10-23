@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   CodeViewerComponent,
   DiffViewerComponent,
@@ -16,6 +16,7 @@ interface ThemeExample {
   selector: 'app-theming',
   imports: [CodeViewerComponent, DiffViewerComponent],
   templateUrl: './theming.page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class ThemingPage {

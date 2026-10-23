@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ShikiThemeName } from '@ngeenx/nx-angular-code-viewer';
 import { CustomTheme, ThemeService } from '../services/theme.service';
@@ -35,6 +35,7 @@ interface NavItem {
   selector: 'app-layout',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideDynamicIcon],
   templateUrl: './layout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './layout.component.css',
 })
 export class LayoutComponent {

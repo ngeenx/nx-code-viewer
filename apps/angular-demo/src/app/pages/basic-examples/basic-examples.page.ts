@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   CodeViewerComponent,
   CodeViewerLanguage,
@@ -9,6 +9,7 @@ import { ThemeService } from '../../services/theme.service';
   selector: 'app-basic-examples',
   imports: [CodeViewerComponent],
   templateUrl: './basic-examples.page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class BasicExamplesPage {
