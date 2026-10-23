@@ -38,8 +38,9 @@
           <h4 class="config-section-title">Appearance</h4>
 
           <div class="config-row">
-            <label class="config-label">Theme</label>
+            <label for="playground-appearance-theme" class="config-label">Theme</label>
             <select
+              id="playground-appearance-theme"
               class="config-select"
               [ngModel]="codeConfig.theme()"
               (ngModelChange)="codeConfig.theme.set($event)">
@@ -50,8 +51,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">Shiki Theme</label>
+            <label for="playground-appearance-shiki-theme" class="config-label">Shiki Theme</label>
             <select
+              id="playground-appearance-shiki-theme"
               class="config-select"
               [ngModel]="codeConfig.shikiTheme()"
               (ngModelChange)="codeConfig.shikiTheme.set($event)">
@@ -62,8 +64,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">CSS Theme</label>
+            <label for="playground-appearance-css-theme" class="config-label">CSS Theme</label>
             <select
+              id="playground-appearance-css-theme"
               class="config-select"
               [ngModel]="codeConfig.customTheme()"
               (ngModelChange)="codeConfig.customTheme.set($event)">
@@ -74,8 +77,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">Border Style</label>
+            <label for="playground-appearance-border-style" class="config-label">Border Style</label>
             <select
+              id="playground-appearance-border-style"
               class="config-select"
               [ngModel]="codeConfig.borderStyle()"
               (ngModelChange)="onCodeBorderStyleChange($event)">
@@ -136,8 +140,9 @@
           <h4 class="config-section-title">Header Options</h4>
 
           <div class="config-row">
-            <label class="config-label">Title</label>
+            <label for="playground-header-options-title" class="config-label">Title</label>
             <input
+              id="playground-header-options-title"
               type="text"
               class="config-input"
               [ngModel]="codeConfig.title()"
@@ -146,8 +151,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">File Extension</label>
+            <label for="playground-header-options-file-extension" class="config-label">File Extension</label>
             <input
+              id="playground-header-options-file-extension"
               type="text"
               class="config-input"
               [ngModel]="codeConfig.fileExtension()"
@@ -161,8 +167,9 @@
           <h4 class="config-section-title">Code Options</h4>
 
           <div class="config-row">
-            <label class="config-label">Language</label>
+            <label for="playground-code-options-language" class="config-label">Language</label>
             <select
+              id="playground-code-options-language"
               class="config-select"
               [ngModel]="codeConfig.language()"
               (ngModelChange)="codeConfig.language.set($event)">
@@ -173,8 +180,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">Max Height</label>
+            <label for="playground-code-options-max-height" class="config-label">Max Height</label>
             <input
+              id="playground-code-options-max-height"
               type="text"
               class="config-input"
               [ngModel]="codeConfig.maxHeight()"
@@ -188,8 +196,9 @@
           <h4 class="config-section-title">Line Highlighting</h4>
 
           <div class="config-row">
-            <label class="config-label">Highlighted Lines</label>
+            <label for="playground-line-highlighting-highlighted-lines" class="config-label">Highlighted Lines</label>
             <input
+              id="playground-line-highlighting-highlighted-lines"
               type="text"
               class="config-input"
               [ngModel]="codeConfig.highlightedLines()"
@@ -198,8 +207,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">Focused Lines</label>
+            <label for="playground-line-highlighting-focused-lines" class="config-label">Focused Lines</label>
             <input
+              id="playground-line-highlighting-focused-lines"
               type="text"
               class="config-input"
               [ngModel]="codeConfig.focusedLines()"
@@ -257,8 +267,9 @@
           <h4 class="config-section-title">Appearance</h4>
 
           <div class="config-row">
-            <label class="config-label">Theme</label>
+            <label for="playground-appearance-theme-2" class="config-label">Theme</label>
             <select
+              id="playground-appearance-theme-2"
               class="config-select"
               [ngModel]="diffConfig.theme()"
               (ngModelChange)="diffConfig.theme.set($event)">
@@ -269,8 +280,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">Shiki Theme</label>
+            <label for="playground-appearance-shiki-theme-2" class="config-label">Shiki Theme</label>
             <select
+              id="playground-appearance-shiki-theme-2"
               class="config-select"
               [ngModel]="diffConfig.shikiTheme()"
               (ngModelChange)="diffConfig.shikiTheme.set($event)">
@@ -281,8 +293,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">CSS Theme</label>
+            <label for="playground-appearance-css-theme-2" class="config-label">CSS Theme</label>
             <select
+              id="playground-appearance-css-theme-2"
               class="config-select"
               [ngModel]="diffConfig.customTheme()"
               (ngModelChange)="diffConfig.customTheme.set($event)">
@@ -293,8 +306,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">Border Style</label>
+            <label for="playground-appearance-border-style-2" class="config-label">Border Style</label>
             <select
+              id="playground-appearance-border-style-2"
               class="config-select"
               [ngModel]="diffConfig.borderStyle()"
               (ngModelChange)="onDiffBorderStyleChange($event)">
@@ -305,8 +319,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">View Mode</label>
+            <label for="playground-appearance-view-mode" class="config-label">View Mode</label>
             <select
+              id="playground-appearance-view-mode"
               class="config-select"
               [ngModel]="diffConfig.viewMode()"
               (ngModelChange)="diffConfig.viewMode.set($event)">
@@ -347,8 +362,9 @@
           <h4 class="config-section-title">Header Options</h4>
 
           <div class="config-row">
-            <label class="config-label">Old File Name</label>
+            <label for="playground-header-options-old-file-name" class="config-label">Old File Name</label>
             <input
+              id="playground-header-options-old-file-name"
               type="text"
               class="config-input"
               [ngModel]="diffConfig.oldFileName()"
@@ -357,8 +373,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">New File Name</label>
+            <label for="playground-header-options-new-file-name" class="config-label">New File Name</label>
             <input
+              id="playground-header-options-new-file-name"
               type="text"
               class="config-input"
               [ngModel]="diffConfig.newFileName()"
@@ -367,8 +384,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">File Extension</label>
+            <label for="playground-header-options-file-extension-2" class="config-label">File Extension</label>
             <input
+              id="playground-header-options-file-extension-2"
               type="text"
               class="config-input"
               [ngModel]="diffConfig.fileExtension()"
@@ -382,8 +400,9 @@
           <h4 class="config-section-title">Code Options</h4>
 
           <div class="config-row">
-            <label class="config-label">Language</label>
+            <label for="playground-code-options-language-2" class="config-label">Language</label>
             <select
+              id="playground-code-options-language-2"
               class="config-select"
               [ngModel]="diffConfig.language()"
               (ngModelChange)="diffConfig.language.set($event)">
@@ -394,8 +413,9 @@
           </div>
 
           <div class="config-row">
-            <label class="config-label">Max Height</label>
+            <label for="playground-code-options-max-height-2" class="config-label">Max Height</label>
             <input
+              id="playground-code-options-max-height-2"
               type="text"
               class="config-input"
               [ngModel]="diffConfig.maxHeight()"

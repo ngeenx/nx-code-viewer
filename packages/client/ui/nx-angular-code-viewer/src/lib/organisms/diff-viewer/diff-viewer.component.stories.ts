@@ -16,7 +16,7 @@ import {
  * Approve/Reject widget for diff review
  */
 @Component({
-  selector: "story-review-widget",
+  selector: "nx-story-review-widget",
   template: `
     <div class="review-btns" [class]="context.theme">
       <button class="btn approve" (click)="approve()" title="Approve">✓</button>
@@ -88,7 +88,7 @@ class ReviewWidgetComponent {
  * Comment button for diff
  */
 @Component({
-  selector: "story-diff-comment-btn",
+  selector: "nx-story-diff-comment-btn",
   template: `
     <button class="comment-btn" [class]="context.theme" title="Add comment">
       <svg
@@ -143,7 +143,7 @@ class DiffCommentButtonComponent {
  * Comment form for diff review
  */
 @Component({
-  selector: "story-diff-comment-form",
+  selector: "nx-story-diff-comment-form",
   imports: [FormsModule],
   template: `
     <div class="diff-comment-form" [class]="context.theme">

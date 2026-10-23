@@ -31,15 +31,20 @@ export function CodeBlockStoryWrapper({
   const lineCount = countLines(code);
 
   useEffect(() => {
-    if (!code) { setHighlightedHtml(null); return; }
+    if (!code) return;
+    let current = true;
     highlighter.highlightToHtml({ code, language: 'typescript', theme }).then(result => {
-      setHighlightedHtml(result.html);
+      // Drop a result that finished after the code or theme changed.
+      if (current) setHighlightedHtml(result.html);
     });
+    return () => {
+      current = false;
+    };
   }, [code, theme]);
 
   return (
     <CodeBlock
-      content={highlightedHtml}
+      content={code ? highlightedHtml : null}
       lineCount={lineCount}
       theme={theme}
       showLineNumbers={showLineNumbers}

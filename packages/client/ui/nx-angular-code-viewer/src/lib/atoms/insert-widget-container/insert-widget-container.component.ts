@@ -71,6 +71,8 @@ export class InsertWidgetContainerComponent {
   /**
    * Emitted when the container requests to be closed
    */
+  // Public output name; renaming it would break consumers.
+  // eslint-disable-next-line @angular-eslint/no-output-native
   readonly close = output<void>();
 
   /**

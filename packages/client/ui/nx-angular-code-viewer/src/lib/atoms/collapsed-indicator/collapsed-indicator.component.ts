@@ -55,6 +55,8 @@ export class CollapsedIndicatorComponent {
   /**
    * Emitted when the indicator is clicked to toggle expansion
    */
+  // Public output name; renaming it would break consumers.
+  // eslint-disable-next-line @angular-eslint/no-output-native
   readonly toggle = output<void>();
 
   /**

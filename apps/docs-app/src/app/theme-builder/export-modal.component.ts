@@ -30,7 +30,7 @@ export class ExportModalComponent implements AfterViewInit, OnDestroy {
 
   readonly content = input.required<string>();
   readonly themeMode = input<'light' | 'dark'>('light');
-  readonly close = output<void>();
+  readonly dismiss = output<void>();
 
   private readonly editorHost =
     viewChild.required<ElementRef<HTMLDivElement>>('editorHost');
@@ -61,12 +61,12 @@ export class ExportModalComponent implements AfterViewInit, OnDestroy {
 
   protected onBackdropClick(event: MouseEvent): void {
     if (event.target === this.hostRef.nativeElement.querySelector('.backdrop')) {
-      this.close.emit();
+      this.dismiss.emit();
     }
   }
 
   protected onCloseClick(): void {
-    this.close.emit();
+    this.dismiss.emit();
   }
 
   protected async copyToClipboard(): Promise<void> {
@@ -80,6 +80,6 @@ export class ExportModalComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   protected onEscape(): void {
-    this.close.emit();
+    this.dismiss.emit();
   }
 }

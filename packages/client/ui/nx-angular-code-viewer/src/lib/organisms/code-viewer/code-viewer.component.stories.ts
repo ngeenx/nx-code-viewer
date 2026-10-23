@@ -16,7 +16,7 @@ import {
  * Simple bookmark button widget - shows on hover
  */
 @Component({
-  selector: 'story-bookmark-widget',
+  selector: 'nx-story-bookmark-widget',
   template: `
     <button
       class="bookmark-btn"
@@ -78,7 +78,7 @@ class BookmarkWidgetComponent {
  * Comment button widget - triggers insert component
  */
 @Component({
-  selector: 'story-comment-button',
+  selector: 'nx-story-comment-button',
   template: `
     <button
       class="comment-btn"
@@ -134,7 +134,7 @@ class CommentButtonComponent {
  * Comment form insert component
  */
 @Component({
-  selector: 'story-comment-form',
+  selector: 'nx-story-comment-form',
   imports: [FormsModule],
   template: `
     <div class="comment-form" [class]="context.theme">
@@ -268,7 +268,7 @@ class CommentFormComponent {
  * Line number badge widget - always visible
  */
 @Component({
-  selector: 'story-line-badge',
+  selector: 'nx-story-line-badge',
   template: `
     <span class="line-badge" [class]="context.theme">
       #{{ context.lineNumber }}

@@ -32,8 +32,9 @@
 
     <div class="sidebar-footer">
       <div class="theme-selector">
-        <label class="theme-label">Theme Style</label>
+        <label for="sidebar-theme-style" class="theme-label">Theme Style</label>
         <select
+          id="sidebar-theme-style"
           class="theme-select"
           [value]="customTheme()"
           (change)="onCustomThemeChange($event)">
@@ -44,8 +45,9 @@
       </div>
 
       <div class="theme-selector">
-        <label class="theme-label">Syntax Theme</label>
+        <label for="sidebar-syntax-theme" class="theme-label">Syntax Theme</label>
         <select
+          id="sidebar-syntax-theme"
           class="theme-select"
           [value]="shikiTheme()"
           (change)="onShikiThemeChange($event)">

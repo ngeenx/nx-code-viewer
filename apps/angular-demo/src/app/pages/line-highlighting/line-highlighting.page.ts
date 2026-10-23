@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   CodeViewerComponent,
   CodeViewerLanguage,
@@ -12,7 +12,6 @@ import { ThemeService } from '../../services/theme.service';
   selector: 'app-line-highlighting',
   imports: [CodeViewerComponent],
   templateUrl: './line-highlighting.page.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class LineHighlightingPage {

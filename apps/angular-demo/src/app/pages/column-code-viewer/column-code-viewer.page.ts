@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   ColumnCodeViewerComponent,
   type ColumnItem,
@@ -9,7 +9,6 @@ import { ThemeService } from '../../services/theme.service';
   selector: 'app-column-code-viewer',
   imports: [ColumnCodeViewerComponent],
   templateUrl: './column-code-viewer.page.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class ColumnCodeViewerPage {

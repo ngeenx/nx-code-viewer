@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CodeViewerComponent } from '@ngeenx/nx-angular-code-viewer';
 import { ThemeService } from '../../services/theme.service';
@@ -29,7 +29,6 @@ interface Feature {
   selector: 'app-landing',
   imports: [RouterLink, CodeViewerComponent, LucideDynamicIcon],
   templateUrl: './landing.page.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./landing.page.css'],
 })
 export class LandingPage {

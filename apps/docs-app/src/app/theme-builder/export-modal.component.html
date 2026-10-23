@@ -1,3 +1,8 @@
+<!--
+  The backdrop click is a pointer shortcut for dismissing; keyboard users
+  dismiss with Escape through the component's document keydown listener.
+-->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
 <div class="backdrop" (click)="onBackdropClick($event)">
   <div class="dialog" role="dialog" aria-labelledby="export-modal-title">
     <header class="header">

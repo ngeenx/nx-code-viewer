@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   MultiCodeViewerComponent,
   MultiCodeViewerTabItem,
@@ -9,7 +9,6 @@ import { ThemeService } from '../../services/theme.service';
   selector: 'app-multi-code-viewer',
   imports: [MultiCodeViewerComponent],
   templateUrl: './multi-code-viewer.page.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class MultiCodeViewerPage {

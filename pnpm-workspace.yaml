@@ -12,6 +12,15 @@ allowBuilds:
   unrs-resolver: true
 autoInstallPeers: true
 catalog:
+  # Versions the shared tools/external-plugins manifests resolve through
+  # "catalog:". Keep them in step with the root package.json.
+  '@angular/core': 22.2.3
+  '@angular/platform-browser': 22.2.3
+  '@nx/angular': 23.3.0
+  '@nx/devkit': 23.3.0
+  '@nx/eslint': 23.3.0
+  '@nx/nest': 23.3.0
+  '@nx/webpack': 23.3.0
   tailwindcss: ^4.3.0
 overrides:
   '@crylith/adapter-angular': link:../nx-unidocs/packages/adapters/angular/dist

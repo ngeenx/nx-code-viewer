@@ -32,7 +32,7 @@ const sampleSingleLine = `console.log("Hello");`;
 
 // Wrapper component that uses the actual CodeHighlighterService
 @Component({
-  selector: 'story-wrapper',
+  selector: 'nx-story-wrapper',
   imports: [CodeContentComponent],
   providers: [CodeHighlighterService],
   template: `

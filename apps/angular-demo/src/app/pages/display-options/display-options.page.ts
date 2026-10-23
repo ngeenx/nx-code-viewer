@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   CodeViewerComponent,
   CodeViewerLanguage,
@@ -9,7 +9,6 @@ import { ThemeService } from '../../services/theme.service';
   selector: 'app-display-options',
   imports: [CodeViewerComponent],
   templateUrl: './display-options.page.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class DisplayOptionsPage {

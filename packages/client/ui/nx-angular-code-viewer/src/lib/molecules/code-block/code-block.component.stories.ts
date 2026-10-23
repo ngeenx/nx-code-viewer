@@ -31,7 +31,7 @@ const sampleManyLines = Array.from(
 
 // Wrapper component that uses the actual CodeHighlighterService
 @Component({
-  selector: 'story-wrapper',
+  selector: 'nx-story-wrapper',
   imports: [CodeBlockComponent],
   providers: [CodeHighlighterService],
   template: `

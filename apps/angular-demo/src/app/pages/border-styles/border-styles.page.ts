@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   CodeViewerComponent,
   CodeViewerBorderStyle,
@@ -10,7 +10,6 @@ import { ThemeService } from '../../services/theme.service';
   selector: 'app-border-styles',
   imports: [CodeViewerComponent],
   templateUrl: './border-styles.page.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../page.css'],
 })
 export class BorderStylesPage {

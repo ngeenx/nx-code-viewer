@@ -1,6 +1,9 @@
 import type { Type } from '@angular/core';
 import type { ApplicationRef } from '@angular/core';
 import { createCustomElement } from '@angular/elements';
+// The demo components live in angular-demo and are rendered here as custom
+// elements; moving them into a library would remove the need for this.
+// eslint-disable-next-line @nx/enforce-module-boundaries
 import {
   BorderStylesDemoComponent,
   CodeViewerBasicDemoComponent,

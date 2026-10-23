@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   CodeViewerComponent,
@@ -20,7 +20,6 @@ interface SelectOption<T> {
   selector: 'app-playground',
   imports: [FormsModule, CodeViewerComponent, DiffViewerComponent],
   templateUrl: './playground.page.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./playground.page.css', '../page.css'],
 })
 export class PlaygroundPage {

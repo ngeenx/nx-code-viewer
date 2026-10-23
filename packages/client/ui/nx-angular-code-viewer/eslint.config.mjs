@@ -11,7 +11,17 @@ export default [
       "@nx/dependency-checks": [
         "error",
         {
-          ignoredFiles: ["{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}"],
+          // Build, test and Storybook tooling is not part of the published
+          // library, so it never belongs in its peerDependencies.
+          ignoredFiles: [
+            "{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}",
+            "{projectRoot}/vite.config.{js,ts,mjs,mts}",
+            "{projectRoot}/src/test-setup.ts",
+            "{projectRoot}/**/*.spec.ts",
+            "{projectRoot}/**/*.stories.ts",
+            "{projectRoot}/.storybook/**",
+            "{projectRoot}/.postcssrc.json",
+          ],
         },
       ],
     },

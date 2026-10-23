@@ -117,7 +117,9 @@ export class CodeBlockComponent {
   /**
    * Copy button click handler
    */
-  readonly copyClick = input<() => void>(() => {});
+  readonly copyClick = input<() => void>(() => {
+    // No-op until the parent provides a handler.
+  });
 
   /**
    * Set of pre-configured highlighted line numbers

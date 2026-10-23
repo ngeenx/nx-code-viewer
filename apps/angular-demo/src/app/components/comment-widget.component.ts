@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LINE_WIDGET_CONTEXT } from '@ngeenx/nx-angular-code-viewer';
 
 /**
@@ -26,7 +26,6 @@ import { LINE_WIDGET_CONTEXT } from '@ngeenx/nx-angular-code-viewer';
       </svg>
     </button>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .comment-btn {
