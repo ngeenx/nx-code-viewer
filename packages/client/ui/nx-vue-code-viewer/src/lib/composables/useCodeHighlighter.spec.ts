@@ -175,19 +175,18 @@ describe('useCodeHighlighter', () => {
     });
 
     it('returns failure when shiki throws an error', async () => {
-      const { codeToHtml } = await import('shiki');
-      const mockedCodeToHtml = vi.mocked(codeToHtml);
-      mockedCodeToHtml.mockRejectedValueOnce(new Error('shiki failure'));
-
+      // An unknown grammar makes Shiki throw inside the highlighter, which
+      // exercises the same catch path a runtime failure would.
       const { highlight } = useCodeHighlighter();
       const result = await highlight({
         code: 'const x = 1;',
-        language: 'typescript',
+        language: 'not-a-real-language' as never,
         theme: 'dark',
       });
 
       expect(result.success).toBe(false);
-      expect(result.error?.message).toBe('shiki failure');
+      expect(result.html).toBeNull();
+      expect(result.error).toBeInstanceOf(Error);
     });
   });
 });
