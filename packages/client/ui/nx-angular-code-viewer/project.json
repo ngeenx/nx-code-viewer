@@ -46,6 +46,7 @@
         "port": 4442,
         "configDir": "packages/client/ui/nx-angular-code-viewer/.storybook",
         "compodoc": false,
+        "experimentalZoneless": true,
         "open": false,
         "styles": [
           "packages/client/ui/nx-angular-code-viewer/.storybook/styles.css"
@@ -64,6 +65,7 @@
         "outputDir": "dist/packages/client/ui/nx-angular-code-viewer/storybook/nx-angular-code-viewer",
         "configDir": "packages/client/ui/nx-angular-code-viewer/.storybook",
         "compodoc": false,
+        "experimentalZoneless": true,
         "styles": [
           "packages/client/ui/nx-angular-code-viewer/.storybook/styles.css"
         ]

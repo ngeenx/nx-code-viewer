@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/vue3';
 
-// Import theme package and custom theme styles
-import '@ngeenx/nx-code-viewer-theme';
+// Tailwind with the theme package, then the custom theme examples
+import './styles.css';
 import './custom-themes.css';
 
 const storybookDarkThemeBackgroundColor = 'oklch(14.1% 0.005 285.823)';

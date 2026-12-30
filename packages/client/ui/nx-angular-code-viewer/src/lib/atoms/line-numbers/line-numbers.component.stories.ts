@@ -337,13 +337,13 @@ export const InCodeBlockContext: Story = {
           [hoveredLine]="3"
           [highlightedLinesSet]="highlightedLines"
         />
-        <div style="flex: 1; padding: 12px 16px; color: #e6edf3; white-space: pre;">import { Component } from '@angular/core';
+        <div style="flex: 1; padding: 12px 16px; color: #e6edf3; white-space: pre;">import &#123; Component &#125; from '&#64;angular/core';
 
-@Component({
+&#64;Component(&#123;
   selector: 'app-example',
   template: '&lt;h1&gt;Hello&lt;/h1&gt;',
-})
-export class ExampleComponent {}</div>
+&#125;)
+export class ExampleComponent &#123;&#125;</div>
       </div>
     `,
     props: {
@@ -365,13 +365,13 @@ export const InCodeBlockContextLight: Story = {
           [hoveredLine]="3"
           [highlightedLinesSet]="highlightedLines"
         />
-        <div style="flex: 1; padding: 12px 16px; color: #24292f; white-space: pre;">import { Component } from '@angular/core';
+        <div style="flex: 1; padding: 12px 16px; color: #24292f; white-space: pre;">import &#123; Component &#125; from '&#64;angular/core';
 
-@Component({
+&#64;Component(&#123;
   selector: 'app-example',
   template: '&lt;h1&gt;Hello&lt;/h1&gt;',
-})
-export class ExampleComponent {}</div>
+&#125;)
+export class ExampleComponent &#123;&#125;</div>
       </div>
     `,
     props: {
