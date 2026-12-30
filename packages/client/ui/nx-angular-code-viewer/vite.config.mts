@@ -37,13 +37,6 @@ export default defineConfig(({ mode }) => {
 				provider: 'v8',
 			},
 			pool: 'threads',
-			poolOptions: {
-				threads: {
-					singleThread: false,
-					minThreads: 4,
-					maxThreads: 8,
-				},
-			},
 		},
 		define: {
 			'import.meta.vitest': mode !== 'production',
