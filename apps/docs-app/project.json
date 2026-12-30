@@ -128,6 +128,13 @@
 				"staticFilePath": "dist/apps/docs-app",
 				"spa": true
 			}
+		},
+		"test": {
+			"executor": "@nx/vitest:test",
+			"outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+			"options": {
+				"reportsDirectory": "../../coverage/apps/docs-app"
+			}
 		}
 	}
 }

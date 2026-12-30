@@ -40,7 +40,8 @@
 		{
 			"plugin": "@nx/vitest",
 			"options": {
-				"testTargetName": "vite:test"
+				"testTargetName": "vite:test",
+				"testMode": "run"
 			}
 		},
 		{
