@@ -21,7 +21,7 @@ catalog:
   '@nx/eslint': 23.3.3
   '@nx/nest': 23.3.0
   '@nx/webpack': 23.3.0
-  tailwindcss: ^4.3.0
+  tailwindcss: ^4.3.5
 overrides:
   '@crylith/adapter-angular': link:../nx-unidocs/packages/adapters/angular/dist
   '@crylith/cli': link:../nx-unidocs/packages/crylith-cli
