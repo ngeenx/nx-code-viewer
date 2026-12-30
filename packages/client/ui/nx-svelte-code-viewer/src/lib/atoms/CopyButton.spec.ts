@@ -28,12 +28,12 @@ describe('CopyButton', () => {
     expect(button?.classList.contains('light')).toBe(true);
   });
 
-  it('applies nx-copy-button class', () => {
+  it('sits inside the element the theme styles', () => {
     const { container } = render(CopyButton, {
       props: { theme: 'dark' },
     });
     const button = container.querySelector('button');
-    expect(button?.classList.contains('nx-copy-button')).toBe(true);
+    expect(button?.matches('.nx-copy-button button.dark')).toBe(true);
   });
 
   it('shows "Copy code" aria-label in idle state', () => {
