@@ -16,9 +16,9 @@ catalog:
   # "catalog:". The root package.json reads the ones it needs from here too.
   '@angular/core': 22.2.3
   '@angular/platform-browser': 22.2.3
-  '@nx/angular': 23.3.0
-  '@nx/devkit': 23.3.0
-  '@nx/eslint': 23.3.0
+  '@nx/angular': 23.3.3
+  '@nx/devkit': 23.3.3
+  '@nx/eslint': 23.3.3
   '@nx/nest': 23.3.0
   '@nx/webpack': 23.3.0
   tailwindcss: ^4.3.0
