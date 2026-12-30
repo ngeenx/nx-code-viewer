@@ -33,8 +33,7 @@ live demos sourced from `apps/{react,vue,svelte}-demo/src/demos/`. It
 builds with Vite + AnalogJS Angular (SPA mode).
 
 ```sh
-# Export a GitHub PAT with read:packages on @crylith first
-export NODE_AUTH_TOKEN=ghp_xxx
+# Needs a built Crylith checkout in ../nx-unidocs
 pnpm install
 
 # Dev server with watchers on content + live demos
@@ -55,10 +54,8 @@ Authoring:
   and per-framework source bindings live in
   `apps/docs-app/crylith.live-demos.config.ts`.
 
-See `.crylith-link.md` for the package-linking strategy (GitHub Packages
-+ one local tarball for `@crylith/live-demos`) and
-`tools/patch-crylith.mjs` for the alpha-stage upstream patches the
-postinstall hook applies.
+The `@crylith/*` packages are links to a built checkout of the Crylith
+repository in `../nx-unidocs` (see `overrides` in `pnpm-workspace.yaml`).
 
 ## Features
 
@@ -100,7 +97,7 @@ apps/
 
 ## Tech Stack
 
-- Angular 19+, Vue 3, React 19, Svelte 5
+- Angular 22, Vue 3, React 19, Svelte 5
 - Nx monorepo
 - Vite
 - Tailwind CSS v4
@@ -137,7 +134,40 @@ pnpm nx test nx-vue-code-viewer
 pnpm nx test nx-react-code-viewer
 pnpm nx test nx-svelte-code-viewer
 pnpm nx test nx-code-viewer-utils
+
+# Everything a change should pass. The Next.js and Nuxt demos install on
+# their own, and the plugins belong to the shared submodule.
+pnpm nx run-many -t build lint test typecheck build-storybook \
+  --exclude='*-plugin,nextjs-demo,nuxt-demo'
 ```
+
+`nx-code-viewer-utils` serves every framework, so it imports none of them.
+Lint refuses such an import, because it would end up in all four bundles.
+
+## Maintenance
+
+Dependencies are maintained with Upkeep, from the policy in
+`upkeep.config.json`. The CLI comes from the sibling `../ngeen-platform`
+checkout; `mise install` brings the scanners.
+
+```sh
+pnpm nx run @nx-code-viewer/source:upkeep           # weekly: every check
+pnpm nx run @nx-code-viewer/source:upkeep-release   # before a release
+pnpm nx run @nx-code-viewer/source:upkeep-report    # the latest report
+
+# Update one group of the policy on its own branch, verified by the gates
+node ../ngeen-platform/dist/packages/devtools/ngn-upkeep-cli-bin/upkeep.cjs \
+  run --kind action --jobs deps.update-group --group nx --yes
+```
+
+- Update the `nx` group before `angular`: an older Nx cannot read a newer
+  Angular toolchain. Keep Angular on the version Crylith uses, since the docs
+  app shares its packages.
+- `renovate.json` and `osv-scanner.toml` are generated from the policy.
+- A security override is a range in `pnpm-workspace.yaml` with a dated entry
+  under `exceptions`. Remove both when the parent package moves on.
+- Crylith and ngeen read `dist` of this checkout. Build the libraries here,
+  then install and build there.
 
 ## License
 

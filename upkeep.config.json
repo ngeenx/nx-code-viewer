@@ -1,485 +1,427 @@
 {
-  "$schema": "../ngeen-platform/packages/devtools/ngn-upkeep-core/policy.schema.json",
-  "packs": [
-    "deps"
-  ],
-  "profiles": {
-    "local": {
-      "failOn": "none"
-    },
-    "ci": {
-      "failOn": "critical"
-    },
-    "release": {
-      "failOn": "high",
-      "providers": {
-        "required": [
-          "osv-scanner",
-          "cdxgen"
-        ]
-      },
-      "rules": {
-        "deps.security/kev": "fail",
-        "deps.supply-chain/malicious": "fail",
-        "upkeep.policy/exception-expired": "fail"
-      },
-      "syncs": {
-        "enabled": [
-          "deps.sbom-publish"
-        ]
-      }
-    }
-  },
-  "deps": {
-    "cooldownDays": {
-      "default": 7,
-      "major": 21
-    },
-    "commitScope": "deps",
-    "groups": {
-      "angular": {
-        "patterns": [
-          "@angular/*",
-          "@angular-devkit/*",
-          "@analogjs/*",
-          "ng-packagr",
-          "@lucide/angular"
-        ],
-        "updateTypes": [
-          "minor",
-          "patch"
-        ],
-        "description": "Angular, its build toolchain and the Analog plugins that peer on it move in one commit, minor and patch."
-      },
-      "angular-major": {
-        "patterns": [
-          "@angular/*",
-          "@angular-devkit/*",
-          "@analogjs/*",
-          "ng-packagr",
-          "@lucide/angular"
-        ],
-        "updateTypes": [
-          "major"
-        ],
-        "description": "Angular majors, kept apart from routine Angular updates."
-      },
-      "nx": {
-        "patterns": [
-          "nx",
-          "@nx/*",
-          "@commitlint/config-nx-scopes"
-        ],
-        "description": "Nx moves as one family."
-      },
-      "vue": {
-        "patterns": [
-          "vue",
-          "vue-router",
-          "@vue/*",
-          "@vitejs/plugin-vue",
-          "vue-tsc",
-          "@lucide/vue"
-        ],
-        "description": "Vue, its router, store and compiler plugins."
-      },
-      "react": {
-        "patterns": [
-          "react",
-          "react-dom",
-          "react-router",
-          "react-router-dom",
-          "@types/react",
-          "@types/react-dom",
-          "@vitejs/plugin-react",
-          "@testing-library/react",
-          "lucide-react"
-        ],
-        "description": "React, its router and type packages."
-      },
-      "svelte": {
-        "patterns": [
-          "svelte",
-          "svelte-check",
-          "@sveltejs/*",
-          "prettier-plugin-svelte",
-          "@testing-library/svelte",
-          "svelte-eslint-parser",
-          "svelte-spa-router",
-          "@lucide/svelte"
-        ],
-        "description": "Svelte and its Vite plugin."
-      },
-      "highlighting": {
-        "patterns": [
-          "shiki",
-          "@shikijs/*"
-        ],
-        "description": "The highlighter every code viewer peers on."
-      },
-      "storybook": {
-        "patterns": [
-          "storybook",
-          "@storybook/*"
-        ],
-        "updateTypes": [
-          "minor",
-          "patch"
-        ],
-        "description": "Storybook and its framework packages, minor and patch only; the Analog Storybook plugin must accept a new major first."
-      },
-      "build-tooling": {
-        "patterns": [
-          "vite",
-          "vite-*",
-          "rolldown",
-          "@swc/*",
-          "@swc-node/*",
-          "tsx",
-          "typescript"
-        ],
-        "description": "Bundlers and compilers."
-      },
-      "testing": {
-        "patterns": [
-          "vitest",
-          "@vitest/*",
-          "jsdom",
-          "@vue/test-utils",
-          "@testing-library/dom",
-          "@testing-library/jest-dom",
-          "@playwright/test"
-        ],
-        "description": "Test runners and environments."
-      },
-      "linting": {
-        "patterns": [
-          "eslint",
-          "eslint-*",
-          "@eslint/*",
-          "@typescript-eslint/*",
-          "typescript-eslint",
-          "prettier",
-          "prettier-*",
-          "@commitlint/*",
-          "husky"
-        ],
-        "description": "Linters, formatters and commit hooks."
-      },
-      "styling": {
-        "patterns": [
-          "tailwindcss",
-          "@tailwindcss/*",
-          "postcss",
-          "postcss-*",
-          "tw-animate-css"
-        ],
-        "description": "CSS toolchain."
-      },
-      "types": {
-        "patterns": [
-          "@types/*"
-        ],
-        "updateTypes": [
-          "minor",
-          "patch"
-        ],
-        "description": "Type packages, minor and patch only; majors follow their runtime package."
-      },
-      "minor-and-patch": {
-        "patterns": [
-          "*"
-        ],
-        "updateTypes": [
-          "minor",
-          "patch"
-        ],
-        "description": "Catch-all: every remaining minor and patch update in one batch."
-      }
-    },
-    "families": [
-      [
-        "@angular/core",
-        "@angular/compiler-cli",
-        "@angular/build"
-      ]
-    ],
-    "verify": "pnpm nx run-many -t build lint test --exclude=nextjs-demo,nuxt-demo --nxBail=false",
-    "verifyTimeoutMinutes": 120,
-    "renovate": {
-      "base": {
-        "timezone": "Europe/Istanbul",
-        "schedule": [
-          "* 0-6 * * 1"
-        ],
-        "internalChecksFilter": "strict",
-        "prConcurrentLimit": 10,
-        "rangeStrategy": "bump",
-        "dependencyDashboard": true,
-        "dependencyDashboardApproval": true,
-        "labels": [
-          "dependencies"
-        ],
-        "semanticCommits": "enabled",
-        "semanticCommitType": "build",
-        "semanticCommitScope": "deps",
-        "lockFileMaintenance": {
-          "enabled": true,
-          "schedule": [
-            "* 0-6 * * 1"
-          ]
-        },
-        "vulnerabilityAlerts": {
-          "enabled": true,
-          "labels": [
-            "dependencies",
-            "security"
-          ]
-        }
-      },
-      "packageRules": [
-        {
-          "description": "TypeScript is held to what @angular/compiler-cli accepts, so it moves with an Angular upgrade, never on its own.",
-          "matchPackageNames": [
-            "typescript"
-          ],
-          "matchUpdateTypes": [
-            "major",
-            "minor"
-          ],
-          "enabled": false
-        }
-      ]
-    },
-    "sbom": {
-      "exclude": [
-        "**/testing/fixtures/**",
-        "**/.claude/worktrees/**"
-      ]
-    }
-  },
-  "exceptions": [
-    {
-      "rule": "deps.consistency/unused-catalog-entry",
-      "subject": "default:@nx/nest",
-      "owner": "nx-code-viewer",
-      "reason": "Read by the manifests of the shared tools/external-plugins submodule, which are no workspace projects here.",
-      "expires": "2027-06-30"
-    },
-    {
-      "rule": "deps.consistency/unused-catalog-entry",
-      "subject": "default:@nx/webpack",
-      "owner": "nx-code-viewer",
-      "reason": "Read by the manifests of the shared tools/external-plugins submodule, which are no workspace projects here.",
-      "expires": "2027-06-30"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "@xhmikosr/decompress@>=11.0.0 <11.1.4",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: @swc/cli resolves 11.1.3 (GHSA-hrh2-vp3x-79xf).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "body-parser@>=1.0.0 <1.20.9",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: express 4 pins 1.20.6 (GHSA-27r3-jxmh-p828).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "body-parser@>=2.0.0 <2.4.0",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: express 5 resolves 2.3.0 (GHSA-27r3-jxmh-p828).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "brace-expansion@>=2.0.0 <2.1.7",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: minimatch 9 resolves 2.1.2 (GHSA-qhr7-859c-m2p7).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "compression@<1.8.2",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: webpack-dev-server resolves 1.8.1 (GHSA-vc2v-76pw-4v95).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "cross-spawn@>=7.0.0 <7.1.1",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: execa resolves 7.0.6 (GHSA-ghv9-86vm-4v8m).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "css-what@>=8.0.0 <8.1.0",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: beasties resolves 8.0.0 (GHSA-2xp8-p559-r942).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "domutils@>=4.0.0 <4.1.0",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: css-select 7 resolves 4.0.2 (GHSA-42h4-gpjh-8xhf).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "dompurify@>=3.0.0 <3.5.0",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: monaco-editor pins 3.2.7 (GHSA-hrxw-jjj6-2g2j).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "follow-redirects@<1.16.2",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: http-proxy resolves 1.16.0 (GHSA-mrwp-f3q8-3g9p).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "http-proxy-middleware@>=3.0.0 <3.0.11",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: @nx/react resolves 3.0.7 (GHSA-hvp5-3mrg-q5hg).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "http-proxy-middleware@>=4.0.0 <4.2.2",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: @angular-devkit/build-angular pins 4.2.1 (GHSA-hvp5-3mrg-q5hg).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "launch-editor@<2.14.2",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: webpack-dev-server resolves 2.14.1 (GHSA-587h-7wmj-h5pm).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "piscina@>=4.0.0 <4.9.4",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: @swc/cli resolves 4.9.3 (GHSA-67c8-pqhq-4rmx).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "probe-image-size@>=7.0.0 <7.5.0",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: less resolves 7.3.0 (GHSA-gvwc-5hr5-44p8).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "qs@>=6.0.0 <6.16.1",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: body-parser 1 pins 6.15 (GHSA-6pq8-jhm2-2vcw).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "semver@>=7.0.0 <7.8.6",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: nx pins 7.8.5 (GHSA-rfgr-cjwv-66j6).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "shell-quote@<1.11.0",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: launch-editor resolves 1.10.0 (GHSA-pqg4-j6r4-53mv).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "svgo",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: postcss-svgo and the webpack minimizer resolve 4.0.2 (GHSA-w27v-7q3p-w38r).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "svgo>css-select",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: svgo 4.1 asks for css-select 6, whose domutils 3 has no fixed release (GHSA-42h4-gpjh-8xhf).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "svgo>css-what",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: svgo 4.1 asks for css-what 7, the fix is 8.1.0 (GHSA-2xp8-p559-r942).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "terser@>=5.0.0 <5.51.3",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: @angular-devkit/build-angular pins 5.51.2 (GHSA-6jpm-p5cq-9q44).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "undici@>=7.0.0 <7.30.1",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: nx pins 7.29.0 (GHSA-xjj6-f33q-929c).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.policy-hygiene/override-unowned",
-      "subject": "ws@>=8.0.0 <8.23.2",
-      "owner": "nx-code-viewer",
-      "reason": "Security override: vitest and webpack-dev-server resolve 8.21.1 (GHSA-w7p6-25gg-jppr).",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.security/advisory",
-      "subject": "GHSA-67qx-9g9r-35qr",
-      "owner": "nx-code-viewer",
-      "reason": "domutils 2 and 3 have no fixed release. They are reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
-      "justification": "code_not_reachable",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.security/advisory",
-      "subject": "GHSA-42h4-gpjh-8xhf",
-      "owner": "nx-code-viewer",
-      "reason": "domutils 2 and 3 have no fixed release. They are reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
-      "justification": "code_not_reachable",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.security/advisory",
-      "subject": "GHSA-fqqw-8w82-9whr",
-      "owner": "nx-code-viewer",
-      "reason": "Html-minifier-terser has no fixed release. It is reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
-      "justification": "code_not_reachable",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.security/advisory",
-      "subject": "GHSA-8hjf-fpv2-qp3w",
-      "owner": "nx-code-viewer",
-      "reason": "Html-minifier-terser has no fixed release. It is reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
-      "justification": "code_not_reachable",
-      "expires": "2027-04-23"
-    },
-    {
-      "rule": "deps.security/advisory",
-      "subject": "GHSA-g84c-rxfj-3j2c",
-      "owner": "nx-code-viewer",
-      "reason": "Webpack-dev-middleware 6 is fixed only in 7.4.6, a major the Storybook builder does not accept. It is reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
-      "justification": "code_not_reachable",
-      "expires": "2027-04-23"
-    }
-  ]
+	"$schema": "../ngeen-platform/packages/devtools/ngn-upkeep-core/policy.schema.json",
+	"packs": ["deps"],
+	"profiles": {
+		"local": {
+			"failOn": "none"
+		},
+		"ci": {
+			"failOn": "critical"
+		},
+		"release": {
+			"failOn": "high",
+			"providers": {
+				"required": ["osv-scanner", "cdxgen"]
+			},
+			"rules": {
+				"deps.security/kev": "fail",
+				"deps.supply-chain/malicious": "fail",
+				"upkeep.policy/exception-expired": "fail"
+			},
+			"syncs": {
+				"enabled": ["deps.sbom-publish"]
+			}
+		}
+	},
+	"deps": {
+		"cooldownDays": {
+			"default": 7,
+			"major": 21
+		},
+		"commitScope": "deps",
+		"groups": {
+			"angular": {
+				"patterns": [
+					"@angular/*",
+					"@angular-devkit/*",
+					"@analogjs/*",
+					"ng-packagr",
+					"@lucide/angular"
+				],
+				"updateTypes": ["minor", "patch"],
+				"description": "Angular, its build toolchain and the Analog plugins that peer on it move in one commit, minor and patch."
+			},
+			"angular-major": {
+				"patterns": [
+					"@angular/*",
+					"@angular-devkit/*",
+					"@analogjs/*",
+					"ng-packagr",
+					"@lucide/angular"
+				],
+				"updateTypes": ["major"],
+				"description": "Angular majors, kept apart from routine Angular updates."
+			},
+			"nx": {
+				"patterns": ["nx", "@nx/*", "@commitlint/config-nx-scopes"],
+				"description": "Nx moves as one family."
+			},
+			"vue": {
+				"patterns": [
+					"vue",
+					"vue-router",
+					"@vue/*",
+					"@vitejs/plugin-vue",
+					"vue-tsc",
+					"@lucide/vue"
+				],
+				"description": "Vue, its router, store and compiler plugins."
+			},
+			"react": {
+				"patterns": [
+					"react",
+					"react-dom",
+					"react-router",
+					"react-router-dom",
+					"@types/react",
+					"@types/react-dom",
+					"@vitejs/plugin-react",
+					"@testing-library/react",
+					"lucide-react"
+				],
+				"description": "React, its router and type packages."
+			},
+			"svelte": {
+				"patterns": [
+					"svelte",
+					"svelte-check",
+					"@sveltejs/*",
+					"prettier-plugin-svelte",
+					"@testing-library/svelte",
+					"svelte-eslint-parser",
+					"svelte-spa-router",
+					"@lucide/svelte"
+				],
+				"description": "Svelte and its Vite plugin."
+			},
+			"highlighting": {
+				"patterns": ["shiki", "@shikijs/*"],
+				"description": "The highlighter every code viewer peers on."
+			},
+			"storybook": {
+				"patterns": ["storybook", "@storybook/*"],
+				"updateTypes": ["minor", "patch"],
+				"description": "Storybook and its framework packages, minor and patch only; the Analog Storybook plugin must accept a new major first."
+			},
+			"build-tooling": {
+				"patterns": [
+					"vite",
+					"vite-*",
+					"rolldown",
+					"@swc/*",
+					"@swc-node/*",
+					"tsx",
+					"typescript"
+				],
+				"description": "Bundlers and compilers."
+			},
+			"testing": {
+				"patterns": [
+					"vitest",
+					"@vitest/*",
+					"jsdom",
+					"@vue/test-utils",
+					"@testing-library/dom",
+					"@testing-library/jest-dom",
+					"@playwright/test"
+				],
+				"description": "Test runners and environments."
+			},
+			"linting": {
+				"patterns": [
+					"eslint",
+					"eslint-*",
+					"@eslint/*",
+					"@typescript-eslint/*",
+					"typescript-eslint",
+					"prettier",
+					"prettier-*",
+					"@commitlint/*",
+					"husky"
+				],
+				"description": "Linters, formatters and commit hooks."
+			},
+			"styling": {
+				"patterns": [
+					"tailwindcss",
+					"@tailwindcss/*",
+					"postcss",
+					"postcss-*",
+					"tw-animate-css"
+				],
+				"description": "CSS toolchain."
+			},
+			"types": {
+				"patterns": ["@types/*"],
+				"updateTypes": ["minor", "patch"],
+				"description": "Type packages, minor and patch only; majors follow their runtime package."
+			},
+			"minor-and-patch": {
+				"patterns": ["*"],
+				"updateTypes": ["minor", "patch"],
+				"description": "Catch-all: every remaining minor and patch update in one batch."
+			}
+		},
+		"families": [["@angular/core", "@angular/compiler-cli", "@angular/build"]],
+		"verify": "pnpm nx run-many -t build lint test --exclude=nextjs-demo,nuxt-demo --nxBail=false",
+		"verifyTimeoutMinutes": 120,
+		"renovate": {
+			"base": {
+				"timezone": "Europe/Istanbul",
+				"schedule": ["* 0-6 * * 1"],
+				"internalChecksFilter": "strict",
+				"prConcurrentLimit": 10,
+				"rangeStrategy": "bump",
+				"dependencyDashboard": true,
+				"dependencyDashboardApproval": true,
+				"labels": ["dependencies"],
+				"semanticCommits": "enabled",
+				"semanticCommitType": "build",
+				"semanticCommitScope": "deps",
+				"lockFileMaintenance": {
+					"enabled": true,
+					"schedule": ["* 0-6 * * 1"]
+				},
+				"vulnerabilityAlerts": {
+					"enabled": true,
+					"labels": ["dependencies", "security"]
+				}
+			},
+			"packageRules": [
+				{
+					"description": "TypeScript is held to what @angular/compiler-cli accepts, so it moves with an Angular upgrade, never on its own.",
+					"matchPackageNames": ["typescript"],
+					"matchUpdateTypes": ["major", "minor"],
+					"enabled": false
+				}
+			]
+		},
+		"sbom": {
+			"exclude": ["**/testing/fixtures/**", "**/.claude/worktrees/**"]
+		}
+	},
+	"exceptions": [
+		{
+			"rule": "deps.consistency/unused-catalog-entry",
+			"subject": "default:@nx/nest",
+			"owner": "nx-code-viewer",
+			"reason": "Read by the manifests of the shared tools/external-plugins submodule, which are no workspace projects here.",
+			"expires": "2027-06-30"
+		},
+		{
+			"rule": "deps.consistency/unused-catalog-entry",
+			"subject": "default:@nx/webpack",
+			"owner": "nx-code-viewer",
+			"reason": "Read by the manifests of the shared tools/external-plugins submodule, which are no workspace projects here.",
+			"expires": "2027-06-30"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "@xhmikosr/decompress@>=11.0.0 <11.1.4",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: @swc/cli resolves 11.1.3 (GHSA-hrh2-vp3x-79xf).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "body-parser@>=1.0.0 <1.20.9",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: express 4 pins 1.20.6 (GHSA-27r3-jxmh-p828).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "body-parser@>=2.0.0 <2.4.0",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: express 5 resolves 2.3.0 (GHSA-27r3-jxmh-p828).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "brace-expansion@>=2.0.0 <2.1.7",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: minimatch 9 resolves 2.1.2 (GHSA-qhr7-859c-m2p7).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "compression@<1.8.2",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: webpack-dev-server resolves 1.8.1 (GHSA-vc2v-76pw-4v95).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "cross-spawn@>=7.0.0 <7.1.1",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: execa resolves 7.0.6 (GHSA-ghv9-86vm-4v8m).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "css-what@>=8.0.0 <8.1.0",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: beasties resolves 8.0.0 (GHSA-2xp8-p559-r942).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "domutils@>=4.0.0 <4.1.0",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: css-select 7 resolves 4.0.2 (GHSA-42h4-gpjh-8xhf).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "dompurify@>=3.0.0 <3.5.0",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: monaco-editor pins 3.2.7 (GHSA-hrxw-jjj6-2g2j).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "follow-redirects@<1.16.2",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: http-proxy resolves 1.16.0 (GHSA-mrwp-f3q8-3g9p).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "http-proxy-middleware@>=3.0.0 <3.0.11",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: @nx/react resolves 3.0.7 (GHSA-hvp5-3mrg-q5hg).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "http-proxy-middleware@>=4.0.0 <4.2.2",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: @angular-devkit/build-angular pins 4.2.1 (GHSA-hvp5-3mrg-q5hg).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "launch-editor@<2.14.2",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: webpack-dev-server resolves 2.14.1 (GHSA-587h-7wmj-h5pm).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "piscina@>=4.0.0 <4.9.4",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: @swc/cli resolves 4.9.3 (GHSA-67c8-pqhq-4rmx).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "probe-image-size@>=7.0.0 <7.5.0",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: less resolves 7.3.0 (GHSA-gvwc-5hr5-44p8).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "qs@>=6.0.0 <6.16.1",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: body-parser 1 pins 6.15 (GHSA-6pq8-jhm2-2vcw).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "semver@>=7.0.0 <7.8.6",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: nx pins 7.8.5 (GHSA-rfgr-cjwv-66j6).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "shell-quote@<1.11.0",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: launch-editor resolves 1.10.0 (GHSA-pqg4-j6r4-53mv).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "svgo",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: postcss-svgo and the webpack minimizer resolve 4.0.2 (GHSA-w27v-7q3p-w38r).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "svgo>css-select",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: svgo 4.1 asks for css-select 6, whose domutils 3 has no fixed release (GHSA-42h4-gpjh-8xhf).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "svgo>css-what",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: svgo 4.1 asks for css-what 7, the fix is 8.1.0 (GHSA-2xp8-p559-r942).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "terser@>=5.0.0 <5.51.3",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: @angular-devkit/build-angular pins 5.51.2 (GHSA-6jpm-p5cq-9q44).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "undici@>=7.0.0 <7.30.1",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: nx pins 7.29.0 (GHSA-xjj6-f33q-929c).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.policy-hygiene/override-unowned",
+			"subject": "ws@>=8.0.0 <8.23.2",
+			"owner": "nx-code-viewer",
+			"reason": "Security override: vitest and webpack-dev-server resolve 8.21.1 (GHSA-w7p6-25gg-jppr).",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.security/advisory",
+			"subject": "GHSA-67qx-9g9r-35qr",
+			"owner": "nx-code-viewer",
+			"reason": "domutils 1 and 2 have no fixed release. They are reached through the webpack build chain, which no project here runs, and through the HTML snapshot serializer of @storybook/test-runner, which reads only the stories of this repository.",
+			"justification": "code_not_reachable",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.security/advisory",
+			"subject": "GHSA-42h4-gpjh-8xhf",
+			"owner": "nx-code-viewer",
+			"reason": "domutils 1 and 2 have no fixed release. They are reached through the webpack build chain, which no project here runs, and through the HTML snapshot serializer of @storybook/test-runner, which reads only the stories of this repository.",
+			"justification": "code_not_reachable",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.security/advisory",
+			"subject": "GHSA-fqqw-8w82-9whr",
+			"owner": "nx-code-viewer",
+			"reason": "Html-minifier-terser has no fixed release. It is reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
+			"justification": "code_not_reachable",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.security/advisory",
+			"subject": "GHSA-8hjf-fpv2-qp3w",
+			"owner": "nx-code-viewer",
+			"reason": "Html-minifier-terser has no fixed release. It is reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
+			"justification": "code_not_reachable",
+			"expires": "2027-04-23"
+		},
+		{
+			"rule": "deps.security/advisory",
+			"subject": "GHSA-g84c-rxfj-3j2c",
+			"owner": "nx-code-viewer",
+			"reason": "Webpack-dev-middleware 6 is fixed only in 7.4.6, a major the Storybook builder does not accept. It is reached only through the webpack build chain of @angular-devkit/build-angular and @storybook/builder-webpack5, which arrive as peers. No project here builds with webpack: apps, libraries and Storybooks build with Vite, ng-packagr or tsc.",
+			"justification": "code_not_reachable",
+			"expires": "2027-04-23"
+		}
+	]
 }
