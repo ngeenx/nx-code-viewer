@@ -166,4 +166,15 @@ describe('TabBar', () => {
       expect(tabButtons[1].attributes('aria-selected')).toBe('false');
     });
   });
+
+  it('moves the focus to the tab an arrow key leads to', async () => {
+    const wrapper = mount(TabBar, { props: defaultProps, attachTo: document.body });
+    const tabButtons = wrapper.findAll<HTMLElement>('[role="tab"]');
+    tabButtons[0].element.focus();
+
+    await tabButtons[0].trigger('keydown', { key: 'ArrowRight' });
+
+    expect(document.activeElement).toBe(tabButtons[1].element);
+    wrapper.unmount();
+  });
 });

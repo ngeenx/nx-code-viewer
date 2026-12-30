@@ -6,3 +6,5 @@ export * from './language.utils';
 export * from './diff.utils';
 export * from './collapsed-lines.utils';
 export * from './line-widget.utils';
+export * from './reference.utils';
+export * from './tab.utils';

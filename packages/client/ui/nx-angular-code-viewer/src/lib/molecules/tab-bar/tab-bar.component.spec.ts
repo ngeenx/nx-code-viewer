@@ -194,5 +194,16 @@ describe('TabBarComponent', () => {
       buttons[0].triggerEventHandler('keydown', new KeyboardEvent('keydown', { key: 'Tab' }));
       expect(emitted).toHaveLength(0);
     });
+
+    it('moves the focus to the tab an arrow key leads to', () => {
+      const fixture = create({ activeTabId: 'tab-1' });
+      const host: HTMLElement = fixture.nativeElement;
+      const buttons = host.querySelectorAll<HTMLElement>('[role="tab"]');
+      buttons[0].focus();
+
+      buttons[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+
+      expect(document.activeElement).toBe(buttons[1]);
+    });
   });
 });

@@ -1,5 +1,10 @@
 import { memo, useCallback } from 'react';
-import type { CodeViewerTheme, MultiCodeViewerTabItem } from '@ngeenx/nx-code-viewer-utils';
+import {
+  focusTab,
+  getTabIndexForKey,
+  type CodeViewerTheme,
+  type MultiCodeViewerTabItem,
+} from '@ngeenx/nx-code-viewer-utils';
 import { TabHeader } from '../../atoms/tab-header';
 
 interface TabBarProps {
@@ -22,26 +27,16 @@ export const TabBar = memo(function TabBar({
   }, [activeTabId, onTabChange]);
 
   const handleTabKeydown = useCallback((event: React.KeyboardEvent, currentIndex: number) => {
-    let newIndex: number | null = null;
-
-    switch (event.key) {
-      case 'ArrowLeft':
-        newIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
-        break;
-      case 'ArrowRight':
-        newIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
-        break;
-      case 'Home':
-        newIndex = 0;
-        break;
-      case 'End':
-        newIndex = tabs.length - 1;
-        break;
-    }
+    const newIndex = getTabIndexForKey(
+      event.key,
+      currentIndex,
+      tabs.length
+    );
 
     if (newIndex !== null) {
       event.preventDefault();
       onTabChange?.(tabs[newIndex].id);
+      focusTab(event.target, newIndex);
     }
   }, [tabs, onTabChange]);
 

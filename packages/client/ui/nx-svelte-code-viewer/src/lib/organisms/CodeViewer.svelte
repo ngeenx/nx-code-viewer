@@ -25,7 +25,7 @@
   import type { SvelteHighlightedCodeState, SvelteLineWidgetsInput, SvelteLineWidgetClickEvent } from '../types/svelte-code-viewer.types';
   import { useClipboard } from '../composables/useClipboard';
   import { useCodeHighlighter } from '../composables/useCodeHighlighter';
-  import { processReferences } from '../composables/referenceProcessor';
+  import { processReferences } from '@ngeenx/nx-code-viewer-utils';
   import CodeHeader from '../atoms/CodeHeader.svelte';
   import ReferencePopover from '../atoms/ReferencePopover.svelte';
   import CodeBlock from '../molecules/CodeBlock.svelte';

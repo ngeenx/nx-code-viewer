@@ -104,4 +104,14 @@ describe('TabBar', () => {
     const tabs = container.querySelectorAll('[role="tab"]');
     expect(tabs.length).toBe(0);
   });
+
+  it('moves the focus to the tab an arrow key leads to', async () => {
+    const { container } = render(TabBar, { props: defaultProps });
+    const tabs = container.querySelectorAll<HTMLElement>('[role="tab"]');
+    tabs[0].focus();
+
+    await fireEvent.keyDown(tabs[0], { key: 'ArrowRight' });
+
+    expect(document.activeElement).toBe(tabs[1]);
+  });
 });

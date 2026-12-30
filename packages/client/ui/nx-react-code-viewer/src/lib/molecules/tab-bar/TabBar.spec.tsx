@@ -153,4 +153,14 @@ describe('TabBar', () => {
 
     expect(screen.getAllByRole('tab').length).toBe(1);
   });
+
+  it('moves the focus to the tab an arrow key leads to', () => {
+    render(<TabBar tabs={tabs} activeTabId="tab-1" />);
+    const tabElements = screen.getAllByRole('tab');
+    tabElements[0].focus();
+
+    fireEvent.keyDown(tabElements[0], { key: 'ArrowRight' });
+
+    expect(document.activeElement).toBe(tabElements[1]);
+  });
 });

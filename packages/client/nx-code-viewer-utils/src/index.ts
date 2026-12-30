@@ -106,3 +106,9 @@ export {
   hasMatchingWidgetsWithDisplay,
   matchesLine,
 } from './lib/utils/line-widget.utils';
+
+// utils/reference.utils.ts
+export { processReferences } from './lib/utils/reference.utils';
+
+// utils/tab.utils.ts
+export { focusTab, getTabIndexForKey } from './lib/utils/tab.utils';

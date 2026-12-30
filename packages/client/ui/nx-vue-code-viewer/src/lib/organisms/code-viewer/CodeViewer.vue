@@ -104,7 +104,7 @@ import type {
 } from '../../types/vue-code-viewer.types';
 import { useClipboard } from '../../composables/useClipboard';
 import { useCodeHighlighter } from '../../composables/useCodeHighlighter';
-import { processReferences } from '../../composables/referenceProcessor';
+import { processReferences } from '@ngeenx/nx-code-viewer-utils';
 import { CodeHeader } from '../../atoms/code-header';
 import { ReferencePopover } from '../../atoms/reference-popover';
 import { CodeBlock } from '../../molecules/code-block';

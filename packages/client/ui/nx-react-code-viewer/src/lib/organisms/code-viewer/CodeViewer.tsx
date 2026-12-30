@@ -27,7 +27,7 @@ import {
 } from '@ngeenx/nx-code-viewer-utils';
 import { useClipboard } from '../../hooks/useClipboard';
 import { useCodeHighlighter } from '../../hooks/useCodeHighlighter';
-import { processReferences } from '../../hooks/useReferenceProcessor';
+import { processReferences } from '@ngeenx/nx-code-viewer-utils';
 import { CodeHeader } from '../../atoms/code-header';
 import { CodeBlock } from '../../molecules/code-block';
 

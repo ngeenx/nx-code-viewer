@@ -1,4 +1,6 @@
 export { useClipboard } from './useClipboard';
 export { useCodeHighlighter } from './useCodeHighlighter';
-export { processReferences } from './useReferenceProcessor';
-export type { ReferenceProcessingResult } from './useReferenceProcessor';
+export {
+  processReferences,
+  type ReferenceProcessingResult,
+} from '@ngeenx/nx-code-viewer-utils';
