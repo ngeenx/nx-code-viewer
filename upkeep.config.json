@@ -1,0 +1,277 @@
+{
+  "$schema": "../ngeen-platform/packages/devtools/ngn-upkeep-core/policy.schema.json",
+  "packs": [
+    "deps"
+  ],
+  "profiles": {
+    "local": {
+      "failOn": "none"
+    },
+    "ci": {
+      "failOn": "critical"
+    },
+    "release": {
+      "failOn": "high",
+      "providers": {
+        "required": [
+          "osv-scanner",
+          "cdxgen"
+        ]
+      },
+      "rules": {
+        "deps.security/kev": "fail",
+        "deps.supply-chain/malicious": "fail",
+        "upkeep.policy/exception-expired": "fail"
+      },
+      "syncs": {
+        "enabled": [
+          "deps.sbom-publish"
+        ]
+      }
+    }
+  },
+  "deps": {
+    "cooldownDays": {
+      "default": 7,
+      "major": 21
+    },
+    "commitScope": "deps",
+    "groups": {
+      "angular": {
+        "patterns": [
+          "@angular/*",
+          "@angular-devkit/*",
+          "@analogjs/*",
+          "ng-packagr",
+          "@lucide/angular"
+        ],
+        "updateTypes": [
+          "minor",
+          "patch"
+        ],
+        "description": "Angular, its build toolchain and the Analog plugins that peer on it move in one commit, minor and patch."
+      },
+      "angular-major": {
+        "patterns": [
+          "@angular/*",
+          "@angular-devkit/*",
+          "@analogjs/*",
+          "ng-packagr",
+          "@lucide/angular"
+        ],
+        "updateTypes": [
+          "major"
+        ],
+        "description": "Angular majors, kept apart from routine Angular updates."
+      },
+      "nx": {
+        "patterns": [
+          "nx",
+          "@nx/*",
+          "@commitlint/config-nx-scopes"
+        ],
+        "description": "Nx moves as one family."
+      },
+      "vue": {
+        "patterns": [
+          "vue",
+          "vue-router",
+          "@vue/*",
+          "@vitejs/plugin-vue",
+          "vue-tsc",
+          "@lucide/vue"
+        ],
+        "description": "Vue, its router, store and compiler plugins."
+      },
+      "react": {
+        "patterns": [
+          "react",
+          "react-dom",
+          "react-router",
+          "react-router-dom",
+          "@types/react",
+          "@types/react-dom",
+          "@vitejs/plugin-react",
+          "@testing-library/react",
+          "lucide-react"
+        ],
+        "description": "React, its router and type packages."
+      },
+      "svelte": {
+        "patterns": [
+          "svelte",
+          "svelte-check",
+          "@sveltejs/*",
+          "prettier-plugin-svelte",
+          "@testing-library/svelte",
+          "svelte-eslint-parser",
+          "svelte-spa-router",
+          "@lucide/svelte"
+        ],
+        "description": "Svelte and its Vite plugin."
+      },
+      "highlighting": {
+        "patterns": [
+          "shiki",
+          "@shikijs/*"
+        ],
+        "description": "The highlighter every code viewer peers on."
+      },
+      "storybook": {
+        "patterns": [
+          "storybook",
+          "@storybook/*"
+        ],
+        "updateTypes": [
+          "minor",
+          "patch"
+        ],
+        "description": "Storybook and its framework packages, minor and patch only; the Analog Storybook plugin must accept a new major first."
+      },
+      "build-tooling": {
+        "patterns": [
+          "vite",
+          "vite-*",
+          "rolldown",
+          "@swc/*",
+          "@swc-node/*",
+          "tsx",
+          "typescript"
+        ],
+        "description": "Bundlers and compilers."
+      },
+      "testing": {
+        "patterns": [
+          "vitest",
+          "@vitest/*",
+          "jsdom",
+          "@vue/test-utils",
+          "@testing-library/dom",
+          "@testing-library/jest-dom",
+          "@playwright/test"
+        ],
+        "description": "Test runners and environments."
+      },
+      "linting": {
+        "patterns": [
+          "eslint",
+          "eslint-*",
+          "@eslint/*",
+          "@typescript-eslint/*",
+          "typescript-eslint",
+          "prettier",
+          "prettier-*",
+          "@commitlint/*",
+          "husky"
+        ],
+        "description": "Linters, formatters and commit hooks."
+      },
+      "styling": {
+        "patterns": [
+          "tailwindcss",
+          "@tailwindcss/*",
+          "postcss",
+          "postcss-*",
+          "tw-animate-css"
+        ],
+        "description": "CSS toolchain."
+      },
+      "types": {
+        "patterns": [
+          "@types/*"
+        ],
+        "updateTypes": [
+          "minor",
+          "patch"
+        ],
+        "description": "Type packages, minor and patch only; majors follow their runtime package."
+      },
+      "minor-and-patch": {
+        "patterns": [
+          "*"
+        ],
+        "updateTypes": [
+          "minor",
+          "patch"
+        ],
+        "description": "Catch-all: every remaining minor and patch update in one batch."
+      }
+    },
+    "families": [
+      [
+        "@angular/core",
+        "@angular/compiler-cli",
+        "@angular/build"
+      ]
+    ],
+    "verify": "pnpm nx run-many -t build lint test --exclude=nextjs-demo,nuxt-demo --nxBail=false",
+    "verifyTimeoutMinutes": 120,
+    "renovate": {
+      "base": {
+        "timezone": "Europe/Istanbul",
+        "schedule": [
+          "* 0-6 * * 1"
+        ],
+        "internalChecksFilter": "strict",
+        "prConcurrentLimit": 10,
+        "rangeStrategy": "bump",
+        "dependencyDashboard": true,
+        "dependencyDashboardApproval": true,
+        "labels": [
+          "dependencies"
+        ],
+        "semanticCommits": "enabled",
+        "semanticCommitType": "build",
+        "semanticCommitScope": "deps",
+        "lockFileMaintenance": {
+          "enabled": true,
+          "schedule": [
+            "* 0-6 * * 1"
+          ]
+        },
+        "vulnerabilityAlerts": {
+          "enabled": true,
+          "labels": [
+            "dependencies",
+            "security"
+          ]
+        }
+      },
+      "packageRules": [
+        {
+          "description": "TypeScript is held to what @angular/compiler-cli accepts, so it moves with an Angular upgrade, never on its own.",
+          "matchPackageNames": [
+            "typescript"
+          ],
+          "matchUpdateTypes": [
+            "major",
+            "minor"
+          ],
+          "enabled": false
+        }
+      ]
+    },
+    "sbom": {
+      "exclude": [
+        "**/testing/fixtures/**",
+        "**/.claude/worktrees/**"
+      ]
+    }
+  },
+  "exceptions": [
+    {
+      "rule": "deps.consistency/unused-catalog-entry",
+      "subject": "default:@nx/nest",
+      "owner": "nx-code-viewer",
+      "reason": "Read by the manifests of the shared tools/external-plugins submodule, which are no workspace projects here.",
+      "expires": "2027-06-30"
+    },
+    {
+      "rule": "deps.consistency/unused-catalog-entry",
+      "subject": "default:@nx/webpack",
+      "owner": "nx-code-viewer",
+      "reason": "Read by the manifests of the shared tools/external-plugins submodule, which are no workspace projects here.",
+      "expires": "2027-06-30"
+    }
+  ]
+}

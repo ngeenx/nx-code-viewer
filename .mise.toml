@@ -1,0 +1,6 @@
+# The tools upkeep looks for, at the versions ngeen-platform pins.
+# Run `mise install` once.
+
+[tools]
+osv-scanner = "2.6.0"
+"npm:@cyclonedx/cdxgen" = "12.8.5"

@@ -54,3 +54,6 @@ notes
 .crylith-tarballs
 
 .nx/migrate-runs
+
+# upkeep run store
+.upkeep/

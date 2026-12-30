@@ -13,7 +13,7 @@ allowBuilds:
 autoInstallPeers: true
 catalog:
   # Versions the shared tools/external-plugins manifests resolve through
-  # "catalog:". Keep them in step with the root package.json.
+  # "catalog:". The root package.json reads the ones it needs from here too.
   '@angular/core': 22.2.3
   '@angular/platform-browser': 22.2.3
   '@nx/angular': 23.3.0

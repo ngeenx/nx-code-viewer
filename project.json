@@ -9,6 +9,38 @@
         "config": ".verdaccio/config.yml",
         "storage": "tmp/local-registry/storage"
       }
+    },
+    "upkeep": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node ../ngeen-platform/dist/packages/devtools/ngn-upkeep-cli-bin/upkeep.cjs run",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "upkeep-release": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node ../ngeen-platform/dist/packages/devtools/ngn-upkeep-cli-bin/upkeep.cjs run --profile release",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "upkeep-report": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node ../ngeen-platform/dist/packages/devtools/ngn-upkeep-cli-bin/upkeep.cjs report --format md",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "upkeep-doctor": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node ../ngeen-platform/dist/packages/devtools/ngn-upkeep-cli-bin/upkeep.cjs doctor",
+        "cwd": "{workspaceRoot}"
+      }
     }
   }
 }
