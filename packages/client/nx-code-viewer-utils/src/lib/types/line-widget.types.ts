@@ -1,4 +1,3 @@
-import { InjectionToken, Type } from '@angular/core';
 import type { CodeViewerTheme } from './code-viewer.types';
 
 /**
@@ -37,43 +36,11 @@ export interface LineWidgetContext {
 }
 
 /**
- * Injection token for providing line widget context to dynamically created components
- *
- * @example
- * ```typescript
- * @Component({...})
- * export class BookmarkWidgetComponent {
- *   private readonly context = inject(LINE_WIDGET_CONTEXT);
- *
- *   onClick() {
- *     console.log(`Bookmark line ${this.context.lineNumber}`);
- *   }
- * }
- * ```
+ * A component of the framework that draws the viewer: a class, a function or
+ * an options object. Each viewer package narrows it to its own component type,
+ * so this package needs no framework.
  */
-export const LINE_WIDGET_CONTEXT = new InjectionToken<LineWidgetContext>(
-  'LINE_WIDGET_CONTEXT'
-);
-
-/**
- * Injection token for providing a close callback to insert widget components
- *
- * @example
- * ```typescript
- * @Component({...})
- * export class CommentFormComponent {
- *   private readonly context = inject(LINE_WIDGET_CONTEXT);
- *   private readonly close = inject(LINE_WIDGET_CLOSE);
- *
- *   onCancel() {
- *     this.close();
- *   }
- * }
- * ```
- */
-export const LINE_WIDGET_CLOSE = new InjectionToken<() => void>(
-  'LINE_WIDGET_CLOSE'
-);
+export type ViewComponent = object;
 
 /**
  * Configuration for a single line widget
@@ -95,7 +62,10 @@ export const LINE_WIDGET_CLOSE = new InjectionToken<() => void>(
  * };
  * ```
  */
-export interface LineWidgetConfig<TLine = unknown, TInsert = unknown> {
+export interface LineWidgetConfig<
+  TLine extends ViewComponent = ViewComponent,
+  TInsert extends ViewComponent = ViewComponent,
+> {
   /**
    * Determines which lines should show this widget
    * - true (default): All lines
@@ -119,43 +89,49 @@ export interface LineWidgetConfig<TLine = unknown, TInsert = unknown> {
 
   /**
    * Component to render as the line widget
-   * Receives LINE_WIDGET_CONTEXT via dependency injection
+   * Receives a LineWidgetContext
    */
-  readonly lineComponent: Type<TLine>;
+  readonly lineComponent: TLine;
 
   /**
    * Optional component to render between lines when the line widget is clicked
    * If not provided, clicking the line widget has no effect
-   * Receives LINE_WIDGET_CONTEXT via dependency injection
+   * Receives a LineWidgetContext
    */
-  readonly insertComponent?: Type<TInsert>;
+  readonly insertComponent?: TInsert;
 }
 
 /**
  * Input type for lineWidgets property on code/diff viewers
  */
-export type LineWidgetsInput = readonly LineWidgetConfig[];
+export type LineWidgetsInput<
+  TWidget extends LineWidgetConfig = LineWidgetConfig,
+> = readonly TWidget[];
 
 /**
  * Event emitted when a line widget is clicked
  */
-export interface LineWidgetClickEvent {
+export interface LineWidgetClickEvent<
+  TWidget extends LineWidgetConfig = LineWidgetConfig,
+> {
   /** The 1-based line number where the widget was clicked */
   readonly lineNumber: number;
   /** The line content (plain text) */
   readonly line: string;
   /** The widget configuration that was clicked */
-  readonly widget: LineWidgetConfig;
+  readonly widget: TWidget;
 }
 
 /**
  * State tracking which insert widget is currently active
  */
-export interface ActiveInsertWidget {
+export interface ActiveInsertWidget<
+  TWidget extends LineWidgetConfig = LineWidgetConfig,
+> {
   /** The 1-based line number where the insert widget is shown */
   readonly lineNumber: number;
   /** The widget configuration */
-  readonly widget: LineWidgetConfig;
+  readonly widget: TWidget;
   /** The line content */
   readonly line: string;
 }

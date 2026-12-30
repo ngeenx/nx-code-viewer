@@ -12,11 +12,13 @@ import {
   getMatchingWidgets,
   type CodeViewerTheme,
   type DiffLine,
-  type LineWidgetClickEvent,
-  type LineWidgetConfig,
   type LineWidgetContext,
-  type LineWidgetsInput,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  LineWidgetClickEvent,
+  LineWidgetConfig,
+  LineWidgetsInput,
+} from '../../types';
 import { LineWidgetHostComponent } from '../line-widget-host';
 
 /**

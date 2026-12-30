@@ -8,11 +8,13 @@ import {
   type DiffHunk,
   type DiffLine as DiffLineType,
   type DiffViewMode,
-  type LineWidgetClickEvent,
-  type LineWidgetConfig,
   type LineWidgetContext,
-  type LineWidgetsInput,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ReactLineWidgetClickEvent,
+  ReactLineWidgetConfig,
+  ReactLineWidgetsInput,
+} from '../../types';
 import { DiffLine } from '../../atoms/diff-line';
 import { DiffCollapsedIndicator } from '../../atoms/diff-collapsed-indicator';
 import { InsertWidgetContainer } from '../../atoms/insert-widget-container';
@@ -24,9 +26,9 @@ interface DiffBlockProps {
   showLineNumbers?: boolean;
   maxHeight?: string;
   collapsedRangesState?: Map<string, DiffCollapsedRangeState>;
-  lineWidgets?: LineWidgetsInput;
+  lineWidgets?: ReactLineWidgetsInput;
   onCollapsedRangeToggle?: (range: DiffCollapsedRange) => void;
-  onLineWidgetClick?: (event: LineWidgetClickEvent) => void;
+  onLineWidgetClick?: (event: ReactLineWidgetClickEvent) => void;
 }
 
 export const DiffBlock = memo(function DiffBlock({
@@ -43,7 +45,7 @@ export const DiffBlock = memo(function DiffBlock({
   const [hoveredLineIndex, setHoveredLineIndex] = useState(-1);
   const [activeInsertWidget, setActiveInsertWidget] = useState<{
     lineNumber: number;
-    widget: LineWidgetConfig;
+    widget: ReactLineWidgetConfig;
     line: string;
   } | null>(null);
 
@@ -90,7 +92,7 @@ export const DiffBlock = memo(function DiffBlock({
     return !collapseInfo.isCollapsed || collapseInfo.isFirstLine;
   }, [getLineCollapseInfo]);
 
-  const handleLineWidgetClick = useCallback((event: LineWidgetClickEvent, line: DiffLineType) => {
+  const handleLineWidgetClick = useCallback((event: ReactLineWidgetClickEvent, line: DiffLineType) => {
     onLineWidgetClick?.(event);
 
     if (event.widget.insertComponent) {

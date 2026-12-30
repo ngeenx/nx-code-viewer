@@ -28,3 +28,9 @@ export interface ReactHighlightedCodeState {
   isLoading: boolean;
   error: Error | null;
 }
+
+export interface ReactActiveInsertWidget {
+  readonly lineNumber: number;
+  readonly widget: ReactLineWidgetConfig;
+  readonly line: string;
+}

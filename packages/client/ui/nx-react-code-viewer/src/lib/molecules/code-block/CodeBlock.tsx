@@ -1,15 +1,17 @@
 import React, { memo, useState, useMemo, useCallback } from 'react';
 import type {
-  ActiveInsertWidget,
   CodeViewerTheme,
   CollapsedRangeState,
   CopyButtonState,
   LineRange,
-  LineWidgetClickEvent,
-  LineWidgetsInput,
   ProcessedReference,
   ReferenceHoverEvent,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ReactActiveInsertWidget,
+  ReactLineWidgetClickEvent,
+  ReactLineWidgetsInput,
+} from '../../types';
 import { LineNumbers } from '../../atoms/line-numbers';
 import { CodeContent } from '../../atoms/code-content';
 import { CopyButton } from '../../atoms/copy-button';
@@ -31,11 +33,11 @@ interface CodeBlockProps {
   focusedLinesSet?: Set<number>;
   processedReferences?: Map<string, ProcessedReference>;
   collapsedRangesState?: Map<string, CollapsedRangeState>;
-  lineWidgets?: LineWidgetsInput;
+  lineWidgets?: ReactLineWidgetsInput;
   onReferenceClick?: (reference: ProcessedReference) => void;
   onReferenceHover?: (event: ReferenceHoverEvent) => void;
   onCollapsedRangeToggle?: (range: LineRange) => void;
-  onLineWidgetClick?: (event: LineWidgetClickEvent) => void;
+  onLineWidgetClick?: (event: ReactLineWidgetClickEvent) => void;
 }
 
 export const CodeBlock = memo(function CodeBlock({
@@ -62,7 +64,7 @@ export const CodeBlock = memo(function CodeBlock({
   onLineWidgetClick,
 }: CodeBlockProps) {
   const [hoveredLine, setHoveredLine] = useState(0);
-  const [activeInsertWidget, setActiveInsertWidget] = useState<ActiveInsertWidget | null>(null);
+  const [activeInsertWidget, setActiveInsertWidget] = useState<ReactActiveInsertWidget | null>(null);
   const [insertWidgetHeight, setInsertWidgetHeight] = useState(0);
 
   const containerStyle = useMemo(() => {
@@ -74,7 +76,7 @@ export const CodeBlock = memo(function CodeBlock({
     setHoveredLine(lineNumber);
   }, [enableLineHover]);
 
-  const handleLineWidgetClick = useCallback((event: LineWidgetClickEvent) => {
+  const handleLineWidgetClick = useCallback((event: ReactLineWidgetClickEvent) => {
     const currentActive = activeInsertWidget;
     if (
       currentActive &&

@@ -6,8 +6,10 @@ import {
   type CodeViewerTheme,
   type CollapsedRangeState,
   type LineRange,
-  type ActiveInsertWidget,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ReactActiveInsertWidget,
+} from '../../types';
 
 interface LineNumbersProps {
   lineCount: number;
@@ -15,7 +17,7 @@ interface LineNumbersProps {
   hoveredLine?: number;
   highlightedLinesSet?: Set<number>;
   collapsedRangesState?: Map<string, CollapsedRangeState>;
-  activeInsertWidget?: ActiveInsertWidget | null;
+  activeInsertWidget?: ReactActiveInsertWidget | null;
   insertWidgetHeight?: number;
   onLineHover?: (lineNumber: number) => void;
   onCollapsedRangeToggle?: (range: LineRange) => void;

@@ -18,21 +18,23 @@ import {
 } from '@angular/core';
 import type { SafeHtml } from '@angular/platform-browser';
 import {
-  LINE_WIDGET_CONTEXT,
-  LINE_WIDGET_CLOSE,
   isLineInCollapsedRange,
   getMatchingWidgets,
-  type ActiveInsertWidget,
   type CodeViewerTheme,
   type CollapsedRangeState,
   type LineRange,
-  type LineWidgetClickEvent,
-  type LineWidgetConfig,
   type LineWidgetContext,
-  type LineWidgetsInput,
   type ProcessedReference,
   type ReferenceHoverEvent,
 } from '@ngeenx/nx-code-viewer-utils';
+import {
+  LINE_WIDGET_CONTEXT,
+  LINE_WIDGET_CLOSE,
+  type ActiveInsertWidget,
+  type LineWidgetClickEvent,
+  type LineWidgetConfig,
+  type LineWidgetsInput,
+} from '../../types';
 import { LineWidgetHostComponent } from '../line-widget-host';
 import { InsertWidgetContainerComponent } from '../insert-widget-container';
 

@@ -60,6 +60,7 @@ import {
   type DiffCollapsedRange,
   type DiffCollapsedRangeState,
   type DiffCollapsedRangeToggleEvent,
+  type DiffHunk,
   type DiffViewMode,
   type ParsedDiff,
   type ShikiThemeName,
@@ -216,13 +217,17 @@ async function processDiff(
   };
 }
 
-function applyHighlighting(hunks: any[], oldLines: string[], newLines: string[]): any[] {
+function applyHighlighting(
+  hunks: readonly DiffHunk[],
+  oldLines: string[],
+  newLines: string[]
+): DiffHunk[] {
   let oldIndex = 0;
   let newIndex = 0;
 
   return hunks.map(hunk => ({
     ...hunk,
-    lines: hunk.lines.map((line: any) => {
+    lines: hunk.lines.map(line => {
       let highlightedContent: string | undefined;
 
       if (line.type === 'removed') highlightedContent = oldLines[oldIndex++];

@@ -1,6 +1,5 @@
-import type { SafeHtml } from '@angular/platform-browser';
 import type { BundledLanguage, BundledTheme } from 'shiki';
-import type { Type } from '@angular/core';
+import type { ViewComponent } from './line-widget.types';
 
 /**
  * Theme variants for code viewer
@@ -122,9 +121,10 @@ export type DefaultCodeViewerConfig = Required<CodeViewerConfig>;
 /**
  * State for highlighted code
  */
-export interface HighlightedCodeState {
-  readonly html: SafeHtml | null;
-  /** Raw HTML string kept in parallel to avoid accessing Angular-internal SafeHtml properties */
+export interface HighlightedCodeState<THtml = string> {
+  /** The markup as the framework takes it, for example SafeHtml in Angular */
+  readonly html: THtml | null;
+  /** The same markup as a plain string */
   readonly rawHtml: string | null;
   readonly isLoading: boolean;
   readonly error: Error | null;
@@ -304,10 +304,10 @@ export interface ReferenceConfig {
 
   /**
    * Content for info popover
-   * Can be a string or an Angular component type
+   * Can be a string or a component of the framework in use
    * Required when type includes 'info'
    */
-  readonly content?: string | Type<unknown>;
+  readonly content?: string | ViewComponent;
 
   /**
    * Optional CSS class for custom styling of the reference element
@@ -360,7 +360,7 @@ export interface ProcessedReference {
   /**
    * Content for info popover (string or component)
    */
-  readonly content?: string | Type<unknown>;
+  readonly content?: string | ViewComponent;
 
   /**
    * Custom CSS class

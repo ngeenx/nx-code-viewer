@@ -5,8 +5,8 @@ import { CodeViewerComponent } from './code-viewer.component';
 import {
   LINE_WIDGET_CONTEXT,
   LINE_WIDGET_CLOSE,
-  LineWidgetConfig,
-} from '@ngeenx/nx-code-viewer-utils';
+  type LineWidgetConfig,
+} from '../../types';
 
 // ════════════════════════════════════════════════════════════════════════════
 // Sample Widget Components for Stories

@@ -9,16 +9,18 @@ import {
 import { NgStyle } from '@angular/common';
 import type { SafeHtml } from '@angular/platform-browser';
 import type {
-  ActiveInsertWidget,
   CodeViewerTheme,
   CollapsedRangeState,
   CopyButtonState,
   LineRange,
-  LineWidgetClickEvent,
-  LineWidgetsInput,
   ProcessedReference,
   ReferenceHoverEvent,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ActiveInsertWidget,
+  LineWidgetClickEvent,
+  LineWidgetsInput,
+} from '../../types';
 import { LineNumbersComponent } from '../../atoms/line-numbers';
 import { CodeContentComponent } from '../../atoms/code-content';
 import { CopyButtonComponent } from '../../atoms/copy-button';

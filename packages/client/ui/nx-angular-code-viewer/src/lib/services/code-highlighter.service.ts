@@ -29,7 +29,7 @@ export class CodeHighlighterService {
    * Creates initial state for highlighted code
    * @returns Initial highlighted code state
    */
-  createInitialState(): HighlightedCodeState {
+  createInitialState(): HighlightedCodeState<SafeHtml> {
     return {
       html: null,
       rawHtml: null,
@@ -42,7 +42,7 @@ export class CodeHighlighterService {
    * Creates loading state for highlighted code
    * @returns Loading state
    */
-  createLoadingState(): HighlightedCodeState {
+  createLoadingState(): HighlightedCodeState<SafeHtml> {
     return {
       html: null,
       rawHtml: null,
@@ -57,7 +57,7 @@ export class CodeHighlighterService {
    * @param rawHtml - Raw HTML string kept alongside SafeHtml to avoid internal property access
    * @returns Success state
    */
-  createSuccessState(html: SafeHtml, rawHtml: string): HighlightedCodeState {
+  createSuccessState(html: SafeHtml, rawHtml: string): HighlightedCodeState<SafeHtml> {
     return {
       html,
       rawHtml,
@@ -71,7 +71,7 @@ export class CodeHighlighterService {
    * @param error - Error that occurred
    * @returns Error state
    */
-  createErrorState(error: Error): HighlightedCodeState {
+  createErrorState(error: Error): HighlightedCodeState<SafeHtml> {
     return {
       html: null,
       rawHtml: null,
@@ -174,11 +174,11 @@ export class CodeHighlighterService {
   /**
    * Highlights code and returns sanitized SafeHtml
    * @param options - Highlighting options
-   * @returns Promise with HighlightedCodeState
+   * @returns Promise with HighlightedCodeState<SafeHtml>
    */
   async highlightToSafeHtml(
     options: HighlightOptions
-  ): Promise<HighlightedCodeState> {
+  ): Promise<HighlightedCodeState<SafeHtml>> {
     const result = await this.highlight(options);
 
     if (!result.success || result.html === null) {

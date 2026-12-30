@@ -4,11 +4,13 @@ import {
   getMatchingWidgets,
   type CodeViewerTheme,
   type DiffLine as DiffLineType,
-  type LineWidgetClickEvent,
-  type LineWidgetConfig,
   type LineWidgetContext,
-  type LineWidgetsInput,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ReactLineWidgetClickEvent,
+  ReactLineWidgetConfig,
+  ReactLineWidgetsInput,
+} from '../../types';
 import { LineWidgetHost } from '../line-widget-host';
 
 interface DiffLineProps {
@@ -18,10 +20,10 @@ interface DiffLineProps {
   showPrefix?: boolean;
   isHighlighted?: boolean;
   lineIndex?: number;
-  lineWidgets?: LineWidgetsInput;
+  lineWidgets?: ReactLineWidgetsInput;
   showWidgets?: boolean;
   onLineHover?: (lineIndex: number) => void;
-  onLineWidgetClick?: (event: LineWidgetClickEvent) => void;
+  onLineWidgetClick?: (event: ReactLineWidgetClickEvent) => void;
 }
 
 export const DiffLine = memo(function DiffLine({
@@ -91,7 +93,7 @@ export const DiffLine = memo(function DiffLine({
     return [...always, ...hover];
   }, [alwaysWidgets, hoverWidgets, showWidgets, isHighlighted]);
 
-  const handleWidgetClick = (widget: LineWidgetConfig) => {
+  const handleWidgetClick = (widget: ReactLineWidgetConfig) => {
     onLineWidgetClick?.({
       lineNumber,
       line: line.content,

@@ -17,12 +17,14 @@ import {
   type DiffHunk,
   type DiffLine,
   type DiffViewMode,
-  type LineWidgetClickEvent,
-  type LineWidgetConfig,
   type LineWidgetContext,
-  type LineWidgetsInput,
   type SplitViewLine,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  LineWidgetClickEvent,
+  LineWidgetConfig,
+  LineWidgetsInput,
+} from '../../types';
 import { DiffLineComponent } from '../../atoms/diff-line';
 import { DiffCollapsedIndicatorComponent } from '../../atoms/diff-collapsed-indicator';
 import { InsertWidgetContainerComponent } from '../../atoms/insert-widget-container';

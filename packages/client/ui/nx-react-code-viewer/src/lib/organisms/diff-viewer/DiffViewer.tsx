@@ -17,12 +17,14 @@ import {
   type DiffHunk,
   type DiffLine,
   type DiffViewMode,
-  type LineWidgetClickEvent,
-  type LineWidgetsInput,
   type ParsedDiff,
   type ShikiThemeName,
   type ShikiThemePair,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ReactLineWidgetClickEvent,
+  ReactLineWidgetsInput,
+} from '../../types';
 import { useCodeHighlighter } from '../../hooks/useCodeHighlighter';
 import { CodeHeader } from '../../atoms/code-header';
 import { DiffBlock } from '../../molecules/diff-block';
@@ -50,9 +52,9 @@ interface DiffViewerProps {
   fileExtension?: string;
   borderStyle?: CodeViewerBorderStyle;
   collapsedLines?: DiffCollapsedLinesInput;
-  lineWidgets?: LineWidgetsInput;
+  lineWidgets?: ReactLineWidgetsInput;
   onCollapsedRangeToggle?: (event: DiffCollapsedRangeToggleEvent) => void;
-  onLineWidgetClick?: (event: LineWidgetClickEvent) => void;
+  onLineWidgetClick?: (event: ReactLineWidgetClickEvent) => void;
 }
 
 export const DiffViewer = memo(function DiffViewer({
@@ -193,7 +195,7 @@ export const DiffViewer = memo(function DiffViewer({
     });
   }, [onCollapsedRangeToggle]);
 
-  const handleLineWidgetClick = useCallback((event: LineWidgetClickEvent) => {
+  const handleLineWidgetClick = useCallback((event: ReactLineWidgetClickEvent) => {
     onLineWidgetClick?.(event);
   }, [onLineWidgetClick]);
 

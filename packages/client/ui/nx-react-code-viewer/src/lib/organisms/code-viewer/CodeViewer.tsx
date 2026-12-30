@@ -17,14 +17,16 @@ import {
   type FocusedLinesInput,
   type HighlightedLinesInput,
   type LineRange,
-  type LineWidgetClickEvent,
-  type LineWidgetsInput,
   type ProcessedReference,
   type ReferenceConfig,
   type ReferenceHoverEvent,
   type ShikiThemeName,
   type ShikiThemePair,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ReactLineWidgetClickEvent,
+  ReactLineWidgetsInput,
+} from '../../types';
 import { useClipboard } from '../../hooks/useClipboard';
 import { useCodeHighlighter } from '../../hooks/useCodeHighlighter';
 import { processReferences } from '@ngeenx/nx-code-viewer-utils';
@@ -57,12 +59,12 @@ interface CodeViewerProps {
   borderStyle?: CodeViewerBorderStyle;
   references?: readonly ReferenceConfig[];
   maxCodeLength?: number;
-  lineWidgets?: LineWidgetsInput;
+  lineWidgets?: ReactLineWidgetsInput;
   onCodeCopied?: () => void;
   onReferenceClick?: (reference: ProcessedReference) => void;
   onReferenceHover?: (event: ReferenceHoverEvent) => void;
   onCollapsedRangeToggle?: (event: CollapsedRangeToggleEvent) => void;
-  onLineWidgetClick?: (event: LineWidgetClickEvent) => void;
+  onLineWidgetClick?: (event: ReactLineWidgetClickEvent) => void;
 }
 
 export const CodeViewer = memo(function CodeViewer({
@@ -317,7 +319,7 @@ export const CodeViewer = memo(function CodeViewer({
     });
   }, [onCollapsedRangeToggle]);
 
-  const handleLineWidgetClick = useCallback((event: LineWidgetClickEvent) => {
+  const handleLineWidgetClick = useCallback((event: ReactLineWidgetClickEvent) => {
     onLineWidgetClick?.(event);
   }, [onLineWidgetClick]);
 

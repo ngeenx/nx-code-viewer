@@ -44,11 +44,11 @@ export function matchesLine(
  * @param lineNumber - The 1-based line number
  * @returns Array of matching widget configurations
  */
-export function getMatchingWidgets(
-  widgets: LineWidgetsInput | undefined,
+export function getMatchingWidgets<TWidget extends LineWidgetConfig>(
+  widgets: LineWidgetsInput<TWidget> | undefined,
   line: string,
   lineNumber: number
-): LineWidgetConfig[] {
+): TWidget[] {
   if (!widgets || widgets.length === 0) {
     return [];
   }
@@ -67,12 +67,12 @@ export function getMatchingWidgets(
  * @param display - The display mode to filter by ('hover' or 'always')
  * @returns Array of matching widget configurations with the specified display mode
  */
-export function getMatchingWidgetsByDisplay(
-  widgets: LineWidgetsInput | undefined,
+export function getMatchingWidgetsByDisplay<TWidget extends LineWidgetConfig>(
+  widgets: LineWidgetsInput<TWidget> | undefined,
   line: string,
   lineNumber: number,
   display: "hover" | "always"
-): LineWidgetConfig[] {
+): TWidget[] {
   return getMatchingWidgets(widgets, line, lineNumber).filter(
     (widget) => widget.display === display
   );
@@ -87,12 +87,12 @@ export function getMatchingWidgetsByDisplay(
  * @param position - The position to filter by ('left' or 'right')
  * @returns Array of matching widget configurations with the specified position
  */
-export function getMatchingWidgetsByPosition(
-  widgets: LineWidgetsInput | undefined,
+export function getMatchingWidgetsByPosition<TWidget extends LineWidgetConfig>(
+  widgets: LineWidgetsInput<TWidget> | undefined,
   line: string,
   lineNumber: number,
   position: "left" | "right"
-): LineWidgetConfig[] {
+): TWidget[] {
   return getMatchingWidgets(widgets, line, lineNumber).filter(
     (widget) => widget.position === position
   );
@@ -107,8 +107,8 @@ export function getMatchingWidgetsByPosition(
  * @param display - The display mode to check for
  * @returns true if at least one widget matches with the specified display mode
  */
-export function hasMatchingWidgetsWithDisplay(
-  widgets: LineWidgetsInput | undefined,
+export function hasMatchingWidgetsWithDisplay<TWidget extends LineWidgetConfig>(
+  widgets: LineWidgetsInput<TWidget> | undefined,
   line: string,
   lineNumber: number,
   display: "hover" | "always"

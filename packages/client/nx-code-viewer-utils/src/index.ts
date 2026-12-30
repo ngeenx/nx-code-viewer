@@ -25,12 +25,6 @@ export {
 // types/diff-viewer.types.ts
 export { DEFAULT_DIFF_VIEWER_CONFIG } from './lib/types/diff-viewer.types';
 
-// types/line-widget.types.ts
-export {
-  LINE_WIDGET_CONTEXT,
-  LINE_WIDGET_CLOSE,
-} from './lib/types/line-widget.types';
-
 // types/multi-code-viewer.types.ts
 export {
   DEFAULT_COLUMN_CODE_VIEWER_CONFIG,

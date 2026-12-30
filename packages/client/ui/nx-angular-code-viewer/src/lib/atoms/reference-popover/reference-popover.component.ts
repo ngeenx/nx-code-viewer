@@ -13,7 +13,7 @@ import {
   afterNextRender,
 } from '@angular/core';
 import { NgComponentOutlet } from '@angular/common';
-import type { CodeViewerTheme } from '@ngeenx/nx-code-viewer-utils';
+import type { CodeViewerTheme, ViewComponent } from '@ngeenx/nx-code-viewer-utils';
 
 // Lazy-imported so that consumers who never use the references /
 // popover features don't pay tippy.js's bundle cost. The import is
@@ -77,7 +77,7 @@ export class ReferencePopoverComponent {
   /**
    * Content to display - string or Angular component type
    */
-  readonly content = input.required<string | Type<unknown>>();
+  readonly content = input.required<string | ViewComponent>();
 
   /**
    * The DOM element to position the popover relative to
@@ -139,7 +139,7 @@ export class ReferencePopoverComponent {
    */
   protected readonly componentType = computed(() => {
     const content = this.content();
-    return typeof content !== 'string' ? content : null;
+    return typeof content !== 'string' ? (content as Type<unknown>) : null;
   });
 
   /**

@@ -28,14 +28,16 @@ import {
   type HighlightedCodeState,
   type HighlightedLinesInput,
   type LineRange,
-  type LineWidgetClickEvent,
-  type LineWidgetsInput,
   type ProcessedReference,
   type ReferenceConfig,
   type ReferenceHoverEvent,
   type ShikiThemeName,
   type ShikiThemePair,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  LineWidgetClickEvent,
+  LineWidgetsInput,
+} from '../../types';
 import {
   ClipboardService,
   CodeHighlighterService,
@@ -312,7 +314,7 @@ export class CodeViewerComponent implements OnDestroy {
   /**
    * Current highlighted code state
    */
-  private readonly highlightState = signal<HighlightedCodeState>(
+  private readonly highlightState = signal<HighlightedCodeState<SafeHtml>>(
     this.highlighterService.createInitialState()
   );
 

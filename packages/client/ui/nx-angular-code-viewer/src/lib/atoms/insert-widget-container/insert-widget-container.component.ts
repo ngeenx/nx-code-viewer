@@ -14,11 +14,13 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import {
-  LINE_WIDGET_CONTEXT,
-  LINE_WIDGET_CLOSE,
   type CodeViewerTheme,
   type LineWidgetContext,
 } from '@ngeenx/nx-code-viewer-utils';
+import {
+  LINE_WIDGET_CONTEXT,
+  LINE_WIDGET_CLOSE,
+} from '../../types';
 
 /**
  * InsertWidgetContainer Atom Component

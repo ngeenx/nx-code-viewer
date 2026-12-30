@@ -28,12 +28,14 @@ import {
   type DiffHunk,
   type DiffLine,
   type DiffViewMode,
-  type LineWidgetClickEvent,
-  type LineWidgetsInput,
   type ParsedDiff,
   type ShikiThemeName,
   type ShikiThemePair,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  LineWidgetClickEvent,
+  LineWidgetsInput,
+} from '../../types';
 import { CodeHighlighterService } from '../../services';
 import { CodeHeaderComponent } from '../../atoms/code-header';
 import { DiffBlockComponent } from '../../molecules/diff-block';

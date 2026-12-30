@@ -9,6 +9,10 @@ export * from './lib/composables';
 
 // Atoms
 export * from './lib/atoms';
+// The shared package has a type with the same name. The explicit export keeps
+// the component under it; the type stays available as DiffLineData.
+export { DiffLine, DiffLine as DiffLineComponent } from './lib/atoms';
+export type { DiffLine as DiffLineData } from '@ngeenx/nx-code-viewer-utils';
 
 // Molecules
 export * from './lib/molecules';

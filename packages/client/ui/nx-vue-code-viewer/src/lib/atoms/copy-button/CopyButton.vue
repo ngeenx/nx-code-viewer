@@ -76,7 +76,7 @@ const emit = defineEmits<{
 }>();
 
 const buttonClasses = computed(() => {
-  const classes = [props.theme];
+  const classes: string[] = [props.theme];
   if (props.state !== 'idle') classes.push(props.state);
   return classes.join(' ');
 });

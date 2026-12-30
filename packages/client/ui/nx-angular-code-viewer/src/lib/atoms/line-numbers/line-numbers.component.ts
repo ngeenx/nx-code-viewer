@@ -9,11 +9,13 @@ import {
   generateLineNumbers,
   formatLineNumber,
   isLineInCollapsedRange,
-  type ActiveInsertWidget,
   type CodeViewerTheme,
   type CollapsedRangeState,
   type LineRange,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ActiveInsertWidget,
+} from '../../types';
 
 /**
  * LineNumbers Atom Component

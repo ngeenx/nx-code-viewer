@@ -8,6 +8,8 @@ export default [
       '@nx/dependency-checks': [
         'error',
         {
+          // Imported by a .svelte file, which the rule does not read.
+          ignoredDependencies: ['tippy.js'],
           // Build, test and Storybook tooling is not part of the published
           // library, so it never belongs in its peerDependencies.
           ignoredFiles: [

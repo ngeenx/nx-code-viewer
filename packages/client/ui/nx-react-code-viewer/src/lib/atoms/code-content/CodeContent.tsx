@@ -15,21 +15,23 @@ import {
   type CodeViewerTheme,
   type CollapsedRangeState,
   type LineRange,
-  type LineWidgetClickEvent,
-  type LineWidgetConfig,
   type LineWidgetContext,
-  type LineWidgetsInput,
   type ProcessedReference,
   type ReferenceHoverEvent,
-  type ActiveInsertWidget,
 } from '@ngeenx/nx-code-viewer-utils';
+import type {
+  ReactLineWidgetClickEvent,
+  ReactLineWidgetConfig,
+  ReactLineWidgetsInput,
+  ReactActiveInsertWidget,
+} from '../../types';
 import { LineWidgetHost } from '../line-widget-host';
 
 interface LineWidgetRenderData {
   lineNumber: number;
   lineText: string;
   lineElement: Element;
-  widgets: LineWidgetConfig[];
+  widgets: ReactLineWidgetConfig[];
   context: LineWidgetContext;
   top: number;
   height: number;
@@ -46,13 +48,13 @@ interface CodeContentProps {
   focusedLinesSet?: Set<number>;
   collapsedRangesState?: Map<string, CollapsedRangeState>;
   processedReferences?: Map<string, ProcessedReference>;
-  lineWidgets?: LineWidgetsInput;
-  activeInsertWidget?: ActiveInsertWidget | null;
+  lineWidgets?: ReactLineWidgetsInput;
+  activeInsertWidget?: ReactActiveInsertWidget | null;
   onLineHover?: (lineNumber: number) => void;
   onReferenceClick?: (reference: ProcessedReference) => void;
   onReferenceHover?: (event: ReferenceHoverEvent) => void;
   onCollapsedRangeToggle?: (range: LineRange) => void;
-  onLineWidgetClick?: (event: LineWidgetClickEvent) => void;
+  onLineWidgetClick?: (event: ReactLineWidgetClickEvent) => void;
   onInsertWidgetClose?: () => void;
   onInsertWidgetHeightChange?: (height: number) => void;
 }
@@ -535,7 +537,7 @@ export const CodeContent = memo(function CodeContent({
   );
 
   const handleWidgetClick = useCallback(
-    (widget: LineWidgetConfig, data: LineWidgetRenderData) => {
+    (widget: ReactLineWidgetConfig, data: LineWidgetRenderData) => {
       onLineWidgetClick?.({
         lineNumber: data.lineNumber,
         line: data.lineText,
