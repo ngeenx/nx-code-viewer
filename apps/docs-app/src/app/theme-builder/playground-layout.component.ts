@@ -7,7 +7,6 @@ import {
 import { RouterOutlet } from '@angular/router';
 import {
   NavbarDualComponent,
-  NavbarMegaComponent,
   NavbarSimpleComponent,
   NavbarTabComponent,
   ShellHeaderComponent,
@@ -32,7 +31,6 @@ import {
     RouterOutlet,
     ShellHeaderComponent,
     NavbarSimpleComponent,
-    NavbarMegaComponent,
     NavbarDualComponent,
     NavbarTabComponent,
   ],
