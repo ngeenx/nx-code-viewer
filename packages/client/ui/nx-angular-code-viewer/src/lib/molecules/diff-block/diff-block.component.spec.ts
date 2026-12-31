@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DiffBlockComponent } from './diff-block.component';
@@ -205,6 +205,22 @@ describe('DiffBlockComponent', () => {
       const hunks = [makeHunk(), makeHunk()];
       const { nativeElement } = create({ hunks });
       expect(nativeElement.querySelectorAll('nx-diff-line').length).toBe(6);
+    });
+
+    // The same place changed in two files gives two hunks with one header.
+    it('tells hunks with one header apart', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const fixture = create({ hunks: [makeHunk(), makeHunk()] });
+      fixture.componentRef.setInput('hunks', [
+        makeHunk({ header: '@@ -9,3 +9,3 @@' }),
+        makeHunk(),
+        makeHunk(),
+      ]);
+      fixture.detectChanges();
+      const messages = warn.mock.calls.flat().join(' ');
+      warn.mockRestore();
+
+      expect(messages).not.toContain('NG0955');
     });
   });
 });

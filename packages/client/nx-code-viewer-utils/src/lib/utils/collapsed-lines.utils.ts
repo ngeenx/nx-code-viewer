@@ -150,6 +150,7 @@ export function diffRangeToKey(range: DiffCollapsedRange): string {
 
 /**
  * Parses diff collapsed lines input into normalized ranges
+ * Validates and sorts ranges, merges overlapping ones
  * @param input - The collapsed lines specification
  * @returns Array of validated DiffCollapsedRange objects
  */
@@ -159,7 +160,7 @@ export function parseDiffCollapsedRanges(
   if (!input || input.length === 0) return [];
 
   // Validate and normalize ranges
-  return input
+  const normalized = input
     .filter(
       (range) =>
         range.startIndex >= 0 &&
@@ -171,6 +172,23 @@ export function parseDiffCollapsedRanges(
       endIndex: Math.max(range.startIndex, range.endIndex),
     }))
     .sort((a, b) => a.startIndex - b.startIndex);
+
+  // Merge overlapping ranges. Only the first line of a range carries an
+  // indicator, so the lines past the first of two ranges would hide without one.
+  const merged: DiffCollapsedRange[] = [];
+  for (const range of normalized) {
+    const last = merged[merged.length - 1];
+    if (last && range.startIndex <= last.endIndex) {
+      merged[merged.length - 1] = {
+        startIndex: last.startIndex,
+        endIndex: Math.max(last.endIndex, range.endIndex),
+      };
+    } else {
+      merged.push(range);
+    }
+  }
+
+  return merged;
 }
 
 /**

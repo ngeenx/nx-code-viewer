@@ -27,9 +27,10 @@ export function matchesLine(
     return false;
   }
 
-  // RegExp test
+  // `test` of a global RegExp starts where the last call stopped, so a line
+  // would match only every other time. `search` keeps no position.
   if (match instanceof RegExp) {
-    return match.test(line);
+    return line.search(match) !== -1;
   }
 
   // Function call

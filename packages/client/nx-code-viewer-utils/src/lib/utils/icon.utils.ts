@@ -1,4 +1,5 @@
 import { FILE_ICON_PATHS } from './file-icons.data';
+import { getOwn } from './object.utils';
 
 /**
  * File icon configuration
@@ -60,7 +61,7 @@ export function getExtensionFromLanguage(language: string): string | null {
   if (!language) {
     return null;
   }
-  return LANGUAGE_TO_EXTENSION_MAP[language.toLowerCase()] ?? null;
+  return getOwn(LANGUAGE_TO_EXTENSION_MAP, language.toLowerCase()) ?? null;
 }
 
 /**
@@ -188,21 +189,19 @@ export function getFileIcon(
 
   const normalized = fileExtensionOrName.toLowerCase();
 
-  // Check special filenames first
-  if (FILENAME_ICON_MAP[normalized]) {
-    return FILENAME_ICON_MAP[normalized];
-  }
-
-  // Check file extensions
-  if (FILE_EXTENSION_ICON_MAP[normalized]) {
-    return FILE_EXTENSION_ICON_MAP[normalized];
+  // Check special filenames first, then file extensions
+  const icon =
+    getOwn(FILENAME_ICON_MAP, normalized) ??
+    getOwn(FILE_EXTENSION_ICON_MAP, normalized);
+  if (icon) {
+    return icon;
   }
 
   // Try to extract extension if a full filename was provided
   if (!normalized.startsWith('.')) {
     const ext = getExtensionFromFilename(normalized);
-    if (ext && FILE_EXTENSION_ICON_MAP[ext]) {
-      return FILE_EXTENSION_ICON_MAP[ext];
+    if (ext) {
+      return getOwn(FILE_EXTENSION_ICON_MAP, ext) ?? null;
     }
   }
 
@@ -243,9 +242,8 @@ export function getExtensionFromFilename(filename: string): string | null {
  * @returns Data URL of the icon, or an empty string for an unknown slug
  */
 export function getIconUrl(slug: string, color?: string): string {
-  const path: unknown = FILE_ICON_PATHS[slug];
-  // A name such as "constructor" reads a function from the prototype.
-  if (typeof path !== 'string') {
+  const path = getOwn(FILE_ICON_PATHS, slug);
+  if (path === undefined) {
     return '';
   }
 

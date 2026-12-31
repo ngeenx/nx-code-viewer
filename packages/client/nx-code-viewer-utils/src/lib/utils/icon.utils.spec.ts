@@ -141,6 +141,12 @@ describe('getFileIcon', () => {
     expect(getFileIcon('foo.ts')?.slug).toBe('typescript');
   });
 
+  it('returns null for a file named like a property of every object', () => {
+    expect(getFileIcon('constructor')).toBeNull();
+    expect(getFileIconUrl('constructor')).toBeNull();
+    expect(getExtensionFromLanguage('constructor')).toBeNull();
+  });
+
   it('returns null for unknown extension', () => {
     expect(getFileIcon('.xyz')).toBeNull();
   });

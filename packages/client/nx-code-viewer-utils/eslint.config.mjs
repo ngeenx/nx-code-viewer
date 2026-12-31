@@ -31,6 +31,8 @@ export default [
             '{projectRoot}/vite.config.{js,ts,mjs,mts}',
             '{projectRoot}/vitest.config.{js,ts,mjs,mts}',
             '{projectRoot}/**/*.spec.ts',
+            // Helpers of the specs, left out of the build.
+            '{projectRoot}/src/testing/**/*.ts',
           ],
         },
       ],
