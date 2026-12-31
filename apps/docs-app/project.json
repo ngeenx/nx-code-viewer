@@ -68,7 +68,7 @@
 				"^production"
 			],
 			"options": {
-				"command": "pnpm exec crylith build-live-demos --config apps/docs-app/crylith.live-demos.config.ts --out-dir dist/.crylith-demos --workspace-root ."
+				"command": "rm -rf dist/.crylith-demos && pnpm exec crylith build-live-demos --config apps/docs-app/crylith.live-demos.config.ts --out-dir dist/.crylith-demos --workspace-root ."
 			}
 		},
 		"watch-live-demos": {
@@ -79,7 +79,7 @@
 				"nx-code-viewer-utils:build"
 			],
 			"options": {
-				"command": "pnpm exec crylith build-live-demos --config apps/docs-app/crylith.live-demos.config.ts --out-dir dist/.crylith-demos --workspace-root . --watch"
+				"command": "rm -rf dist/.crylith-demos && pnpm exec crylith build-live-demos --config apps/docs-app/crylith.live-demos.config.ts --out-dir dist/.crylith-demos --workspace-root . --watch"
 			}
 		},
 		"dev-server": {
