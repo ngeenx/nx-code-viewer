@@ -69,6 +69,32 @@ describe('parseDiff', () => {
 		expect(parsed.hunks[1].lines.map(line => line.content)).toEqual(['c', 'd']);
 	});
 
+	it('leaves the mail signature of git format-patch out of the diff', () => {
+		const parsed = parseDiff(
+			['@@ -0,0 +1 @@', '+a', '-- ', '2.50.1', ''].join('\n')
+		);
+
+		expect(parsed.hunks[0].lines).toEqual([
+			{ type: 'added', content: 'a', newLineNumber: 1 },
+		]);
+	});
+
+	// Git ends a name that holds a space with a tab, GNU diff puts the date
+	// after one, and a patch saved on Windows has a carriage return there.
+	it.each([
+		['a tab', '\t'],
+		['a date', '\t2026-12-31 10:00:00 +0000'],
+		['a carriage return', '\r'],
+		['a tab and a carriage return', '\t\r'],
+	])('reads a file name that ends with %s', (_, end) => {
+		const parsed = parseDiff(
+			`--- a/my file.ts${end}\n+++ b/my file.ts${end}\n`
+		);
+
+		expect(parsed.oldFileName).toBe('my file.ts');
+		expect(parsed.newFileName).toBe('my file.ts');
+	});
+
 	it('returns empty hunks for empty string', () => {
 		expect(parseDiff('')).toEqual({ hunks: [] });
 	});

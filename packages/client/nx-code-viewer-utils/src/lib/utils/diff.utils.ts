@@ -8,6 +8,17 @@ import type { DiffLine, DiffHunk, ParsedDiff, SplitViewLine } from '../types';
 const HUNK_HEADER_PATTERN = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/;
 
 /**
+ * Reads the name of a file header. A tab ends it: git writes one after a name
+ * that holds a space, and GNU diff puts the date behind it.
+ */
+function readFileName(line: string, prefix: RegExp): string {
+	return line
+		.slice(4)
+		.replace(/[\t\r][\s\S]*$/, '')
+		.replace(prefix, '');
+}
+
+/**
  * Parses a unified diff string into structured diff data
  * @param diffString - Unified diff format string (git diff output)
  * @returns Parsed diff with hunks
@@ -37,11 +48,11 @@ export function parseDiff(diffString: string): ParsedDiff {
 
 		// Parse file names, only between hunks
 		if (!inHunk && line.startsWith('--- ')) {
-			oldFileName = line.slice(4).replace(/^a\//, '');
+			oldFileName = readFileName(line, /^a\//);
 			continue;
 		}
 		if (!inHunk && line.startsWith('+++ ')) {
-			newFileName = line.slice(4).replace(/^b\//, '');
+			newFileName = readFileName(line, /^b\//);
 			continue;
 		}
 
@@ -77,6 +88,11 @@ export function parseDiff(diffString: string): ParsedDiff {
 		// Skip if no current hunk. An empty line counts as context only inside
 		// one: after the last line it is the split of the final newline.
 		if (!currentHunk) {
+			continue;
+		}
+
+		// The mail signature `git format-patch` writes after the last hunk
+		if (!inHunk && line === '-- ') {
 			continue;
 		}
 
