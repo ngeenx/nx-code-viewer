@@ -8,7 +8,7 @@
   >
     <!-- Unified View -->
     <template v-if="isUnifiedView">
-      <div v-for="hunk in unifiedViewData" :key="hunk.header" class="hunk">
+      <div v-for="(hunk, hi) in unifiedViewData" :key="hi" class="hunk">
         <div class="hunk-header">{{ hunk.header }}</div>
         <template v-for="item in hunk.lines" :key="item.globalIndex">
           <template v-if="isLineVisible(item.globalIndex)">
