@@ -24,9 +24,6 @@
    docs-app, demo apps, staged live-demo bundles). */
 @import '../../nx-code-viewer-theme/src/themes/index.css';
 
-@import 'tippy.js/dist/tippy.css';
-@import 'tippy.js/animations/shift-away.css';
-
 /* Custom palettes layered on top of Tailwind's defaults. Names follow
    the `--color-<name>-<step>` convention so they become first-class
    utilities (`bg-ticino-blue-500`, `text-ticino-blue-700`, etc.) and

@@ -51,39 +51,20 @@ move the viewer into a client-only boundary. See
 [Framework Integration](/docs/v1/guides) for the
 patterns per framework.
 
-## "Cannot find module 'tippy.js'"
-
-**Symptom**: the build fails because tippy.js isn't installed, even
-though you don't use reference popovers.
-
-**Cause**: an older version of the binding declared tippy.js as a
-required peer. From v0.1.0-alpha.3 onwards it's an
-**optional peer**, lazy-imported only when the
-[reference-popover](/examples/interactive-features) feature is
-actually used.
-
-**Fix**: upgrade to the latest binding. The optional peer is listed
-in the [Installation](/docs/v1/get-started/installation) matrix.
-
-If you want reference popovers, install tippy explicitly:
-
-```bash
-pnpm add tippy.js
-```
-
 ## Reference popover doesn't open
 
-**Symptom**: clicking a referenced token does nothing.
+**Symptom**: hovering a referenced token does nothing, or its text shows
+without a box at the end of the page.
 
-**Cause**: tippy.js isn't installed or the popover root element is
-blocked by a CSP `script-src` directive.
+**Cause**: the reference has no `info` type, or the theme stylesheet that
+holds the styles of the popover is missing.
 
 **Fix**:
 
-1. Confirm tippy is installed (`pnpm list tippy.js`).
-2. Check the browser console for "Refused to execute inline script"
-   errors. If present, your CSP needs to allow either inline scripts
-   in the popover root or a hashed source.
+1. Give the reference `type: 'info'`, or `['link', 'info']` for a link with
+   a popover.
+2. Import `@ngeenx/nx-code-viewer-theme` in the styles of your app. See
+   [Installation](/docs/v1/get-started/installation).
 
 ## Copy button does nothing
 

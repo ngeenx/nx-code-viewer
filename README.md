@@ -102,7 +102,7 @@ apps/
 - Vite
 - Tailwind CSS v4
 - Shiki 4 (syntax highlighting)
-- Tippy.js (popovers)
+- Floating UI (popovers)
 - Storybook (Angular, Vue, React, Svelte)
 
 ## Development

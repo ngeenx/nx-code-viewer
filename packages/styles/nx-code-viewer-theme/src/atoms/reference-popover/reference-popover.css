@@ -1,58 +1,83 @@
 /**
- * Reference Popover Component Styles (tippy.js themed)
+ * Reference Popover Component Styles
  *
- * Every rule is scoped to our own tippy themes (`nx-dark` / `nx-light`),
- * which tippy.js writes onto `.tippy-box` as a `data-theme` attribute.
- * A bare `.tippy-box` or `.tippy-content` selector would also match every
- * other tippy instance the host app renders, so it is never used here.
+ * `createReferencePopover` of the utils package builds the elements and appends
+ * the root to the body. It sets `data-theme`, `data-placement` and `data-state`
+ * on the box.
  */
 
 .nx-reference-popover {
   @apply hidden;
 }
 
-/* Shell shared by both themes */
-.tippy-box[data-theme~='nx-dark'],
-.tippy-box[data-theme~='nx-light'] {
-  @apply border rounded-lg max-w-md;
+/* Positioned with a transform from the top left corner of the page. The root
+   has the size of the box, which alone takes the pointer. */
+.nx-reference-popover-root {
+  @apply absolute top-0 left-0 w-max pointer-events-none;
+  max-width: calc(100vw - 10px);
+  z-index: 9999;
+}
 
-  /* Scoped, so tooltips owned by the host app keep their own padding */
-  > .tippy-content {
-    @apply p-0;
+.nx-reference-popover-box {
+  @apply relative border rounded-lg text-sm whitespace-normal outline-none;
+  max-width: 350px;
+  line-height: 1.4;
+  transition-property: opacity, visibility;
+  transition-timing-function: ease;
+
+  &[data-state='visible'] {
+    @apply pointer-events-auto;
+    transition-duration: 300ms;
+  }
+
+  /* Before the first position, and while it fades out. The utils package
+     removes the popover after the same 250 ms. */
+  &[data-state='hidden'] {
+    @apply invisible opacity-0;
+    transition-duration: 250ms;
+  }
+
+  &[data-theme='dark'] {
+    @apply bg-neutral-800 border-neutral-700 text-neutral-100 shadow-lg;
+    --nx-reference-popover-arrow-color: var(--color-neutral-800);
+  }
+
+  &[data-theme='light'] {
+    @apply bg-white border-neutral-200 text-neutral-900 shadow-md;
+    --nx-reference-popover-arrow-color: white;
   }
 }
 
-/* Dark theme */
-.tippy-box[data-theme~='nx-dark'] {
-  @apply bg-neutral-800 border-neutral-700 text-neutral-100 shadow-lg;
-
-  > .tippy-arrow::before {
-    color: var(--color-neutral-800);
-  }
-
-  &[data-placement^='top'] > .tippy-arrow::before {
-    border-top-color: var(--color-neutral-800);
-  }
-
-  &[data-placement^='bottom'] > .tippy-arrow::before {
-    border-bottom-color: var(--color-neutral-800);
-  }
+.nx-reference-popover-content {
+  @apply relative z-1;
 }
 
-/* Light theme */
-.tippy-box[data-theme~='nx-light'] {
-  @apply bg-white border-neutral-200 text-neutral-900 shadow-md;
+.nx-reference-popover-arrow {
+  @apply absolute size-4;
 
-  > .tippy-arrow::before {
-    color: white;
+  &::before {
+    @apply absolute left-0 border-solid border-transparent;
+    content: '';
   }
 
-  &[data-placement^='top'] > .tippy-arrow::before {
-    border-top-color: white;
+  .nx-reference-popover-box[data-placement='top'] > & {
+    @apply bottom-0;
+
+    &::before {
+      bottom: -7px;
+      border-width: 8px 8px 0;
+      border-top-color: var(--nx-reference-popover-arrow-color);
+    }
   }
 
-  &[data-placement^='bottom'] > .tippy-arrow::before {
-    border-bottom-color: white;
+  .nx-reference-popover-box[data-placement='bottom'] > & {
+    @apply top-0;
+
+    &::before {
+      top: -7px;
+      border-width: 0 8px 8px;
+      border-bottom-color: var(--nx-reference-popover-arrow-color);
+    }
   }
 }
 

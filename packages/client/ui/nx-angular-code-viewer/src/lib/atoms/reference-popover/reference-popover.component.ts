@@ -15,38 +15,15 @@ import {
 import { NgComponentOutlet } from '@angular/common';
 import type { CodeViewerTheme, ViewComponent } from '@ngeenx/nx-code-viewer-utils';
 
-// Lazy-imported so that consumers who never use the references /
-// popover features don't pay tippy.js's bundle cost. The import is
-// cached on first call so subsequent popovers reuse the same module
-// chunk. tippy.js is declared as an OPTIONAL peer dependency - users
-// who hit this path see a clear runtime error if it's not installed.
-// Type-only imports are erased at compile time so they don't pull
-// the package into the runtime bundle.
-import type { Instance as TippyInstance } from 'tippy.js';
-type TippyModule = typeof import('tippy.js');
-let tippyPromise: Promise<TippyModule['default']> | null = null;
-function loadTippy(): Promise<TippyModule['default']> {
-  if (!tippyPromise) {
-    tippyPromise = import('tippy.js')
-      .then(m => m.default)
-      .catch(err => {
-        tippyPromise = null;
-        throw new Error(
-          'nx-code-viewer: references require `tippy.js`. ' +
-            'Install it with `pnpm add tippy.js` and import its CSS ' +
-            "(`import 'tippy.js/dist/tippy.css';`) in your app styles.\n" +
-            `Underlying error: ${err instanceof Error ? err.message : String(err)}`
-        );
-      });
-  }
-  return tippyPromise;
-}
+// Loaded with the first popover, so an app without references does not pay for
+// the positioning code. The type import is erased at compile time.
+import type { ReferencePopover } from '@ngeenx/nx-code-viewer-utils/reference-popover';
 
 /**
  * ReferencePopover Atom Component
  *
  * Displays a floating popover with content when hovering over reference elements.
- * Uses tippy.js for positioning and interaction management.
+ * The popover itself is `createReferencePopover` of the utils package.
  * Supports both string content and dynamic Angular components.
  *
  * @example
@@ -72,7 +49,8 @@ export class ReferencePopoverComponent {
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
 
-  private tippyInstance: TippyInstance | null = null;
+  private popover: ReferencePopover | null = null;
+  private isDestroyed = false;
 
   /**
    * Content to display - string or Angular component type
@@ -159,10 +137,8 @@ export class ReferencePopoverComponent {
       if (isVisible && anchor) {
         afterNextRender(
           () => {
-            this.createTippy(anchor).catch(err => {
-              // Optional peer not installed (or another runtime
-              // failure) - log and degrade gracefully so the rest
-              // of the code viewer keeps working.
+            this.openPopover(anchor).catch(err => {
+              // The chunk did not load. The rest of the viewer keeps working.
               console.error(
                 '[nx-code-viewer] failed to mount reference popover',
                 err
@@ -172,65 +148,45 @@ export class ReferencePopoverComponent {
           { injector: this.injector }
         );
       } else {
-        this.destroyTippy();
+        this.closePopover();
       }
     });
 
     this.destroyRef.onDestroy(() => {
-      this.destroyTippy();
+      this.isDestroyed = true;
+      this.closePopover();
     });
   }
 
-  private async createTippy(anchor: HTMLElement): Promise<void> {
+  private async openPopover(anchor: HTMLElement): Promise<void> {
     const contentEl = this.elementRef.nativeElement.querySelector(
       '.nx-popover-content'
     ) as HTMLElement | null;
     if (!contentEl) return;
 
-    this.destroyTippy();
+    this.closePopover();
 
-    const tippy = await loadTippy();
+    const { createReferencePopover } = await import(
+      '@ngeenx/nx-code-viewer-utils/reference-popover'
+    );
 
-    // Re-check anchor visibility after the async hop. If the popover
-    // was hidden or the component destroyed while tippy was loading,
-    // skip creating a stale instance.
-    if (!this.visible() || this.anchorElement() !== anchor) return;
+    // Hidden, moved to another anchor or destroyed while the code loaded
+    if (this.isDestroyed || !this.visible() || this.anchorElement() !== anchor)
+      return;
 
-    this.tippyInstance = tippy(anchor, {
+    // Two calls for one anchor can wait for the same import
+    this.closePopover();
+
+    this.popover = createReferencePopover(anchor, {
       content: contentEl,
-      placement: 'top',
-      interactive: true,
-      trigger: 'manual',
-      showOnCreate: true,
-      arrow: true,
-      appendTo: document.body,
-      theme: this.theme() === 'dark' ? 'nx-dark' : 'nx-light',
-      animation: 'fade',
-      offset: [0, 8],
-      popperOptions: {
-        modifiers: [
-          {
-            name: 'flip',
-            options: {
-              fallbackPlacements: ['bottom'],
-            },
-          },
-        ],
-      },
-      onMount: (instance) => {
-        const box = instance.popper.querySelector('.tippy-box');
-        if (box) {
-          box.addEventListener('mouseenter', () => this.mouseEnter.emit());
-          box.addEventListener('mouseleave', () => this.mouseLeave.emit());
-        }
-      },
+      theme: this.theme(),
+      onMouseEnter: () => this.mouseEnter.emit(),
+      onMouseLeave: () => this.mouseLeave.emit(),
     });
   }
 
-  private destroyTippy(): void {
-    if (this.tippyInstance) {
-      this.tippyInstance.destroy();
-      this.tippyInstance = null;
-    }
+  private closePopover(): void {
+    this.popover?.destroy();
+    this.popover = null;
   }
 }

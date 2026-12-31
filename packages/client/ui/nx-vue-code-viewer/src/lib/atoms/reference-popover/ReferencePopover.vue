@@ -16,7 +16,10 @@
 <script setup lang="ts">
 import { computed, watch, onUnmounted, ref, type Component } from 'vue';
 import type { CodeViewerTheme } from '@ngeenx/nx-code-viewer-utils';
-import tippy, { type Instance } from 'tippy.js';
+import {
+  createReferencePopover,
+  type ReferencePopover as PopoverHandle,
+} from '@ngeenx/nx-code-viewer-utils/reference-popover';
 
 interface Props {
   content: string | Component;
@@ -42,7 +45,7 @@ const emit = defineEmits<{
 }>();
 
 const hostRef = ref<HTMLElement | null>(null);
-let tippyInstance: Instance | null = null;
+let popover: PopoverHandle | null = null;
 
 const isStringContent = computed(() => typeof props.content === 'string');
 const stringContent = computed(() => (typeof props.content === 'string' ? props.content : ''));
@@ -54,59 +57,34 @@ watch(
     if (isVisible && anchor) {
       // Wait for the next tick so the nx-popover-content DOM is rendered
       await new Promise((resolve) => requestAnimationFrame(resolve));
-      createTippy(anchor);
+      openPopover(anchor);
     } else {
-      destroyTippy();
+      closePopover();
     }
   },
   { immediate: true },
 );
 
 onUnmounted(() => {
-  destroyTippy();
+  closePopover();
 });
 
-function createTippy(anchor: HTMLElement): void {
+function openPopover(anchor: HTMLElement): void {
   const contentEl = hostRef.value?.querySelector('.nx-popover-content') as HTMLElement | null;
   if (!contentEl) return;
 
-  destroyTippy();
+  closePopover();
 
-  tippyInstance = tippy(anchor, {
+  popover = createReferencePopover(anchor, {
     content: contentEl,
-    placement: 'top',
-    interactive: true,
-    trigger: 'manual',
-    showOnCreate: true,
-    arrow: true,
-    appendTo: document.body,
-    theme: props.theme === 'dark' ? 'nx-dark' : 'nx-light',
-    animation: 'fade',
-    offset: [0, 8],
-    popperOptions: {
-      modifiers: [
-        {
-          name: 'flip',
-          options: {
-            fallbackPlacements: ['bottom'],
-          },
-        },
-      ],
-    },
-    onMount: (instance) => {
-      const box = instance.popper.querySelector('.tippy-box');
-      if (box) {
-        box.addEventListener('mouseenter', () => emit('mouseEnter'));
-        box.addEventListener('mouseleave', () => emit('mouseLeave'));
-      }
-    },
+    theme: props.theme,
+    onMouseEnter: () => emit('mouseEnter'),
+    onMouseLeave: () => emit('mouseLeave'),
   });
 }
 
-function destroyTippy(): void {
-  if (tippyInstance) {
-    tippyInstance.destroy();
-    tippyInstance = null;
-  }
+function closePopover(): void {
+  popover?.destroy();
+  popover = null;
 }
 </script>

@@ -1,8 +1,8 @@
-import { memo, useEffect, useRef, type ComponentType } from 'react';
+import { memo, useEffect, type ComponentType } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import React from 'react';
 import type { CodeViewerTheme } from '@ngeenx/nx-code-viewer-utils';
-import tippy, { type Instance } from 'tippy.js';
+import { createReferencePopover } from '@ngeenx/nx-code-viewer-utils/reference-popover';
 
 interface ReferencePopoverProps {
   content: string | ComponentType<any>;
@@ -27,25 +27,12 @@ export const ReferencePopover = memo(function ReferencePopover({
   onMouseEnter,
   onMouseLeave,
 }: ReferencePopoverProps) {
-  const tippyRef = useRef<Instance | null>(null);
-  const rootRef = useRef<Root | null>(null);
-
   const isStringContent = typeof content === 'string';
 
   useEffect(() => {
-    if (!visible || !anchorElement) {
-      if (tippyRef.current) {
-        tippyRef.current.destroy();
-        tippyRef.current = null;
-      }
-      if (rootRef.current) {
-        rootRef.current.unmount();
-        rootRef.current = null;
-      }
-      return;
-    }
+    if (!visible || !anchorElement) return;
 
-    // Create a detached container for tippy content
+    let root: Root | null = null;
     const contentContainer = document.createElement('div');
     contentContainer.className = 'nx-popover-content';
 
@@ -53,8 +40,8 @@ export const ReferencePopover = memo(function ReferencePopover({
       contentContainer.textContent = content as string;
     } else {
       const ContentComponent = content as ComponentType<any>;
-      rootRef.current = createRoot(contentContainer);
-      rootRef.current.render(
+      root = createRoot(contentContainer);
+      root.render(
         React.createElement(ContentComponent, {
           matchedText,
           captureGroups,
@@ -63,52 +50,20 @@ export const ReferencePopover = memo(function ReferencePopover({
       );
     }
 
-    if (tippyRef.current) {
-      tippyRef.current.destroy();
-    }
-
-    tippyRef.current = tippy(anchorElement, {
+    const popover = createReferencePopover(anchorElement, {
       content: contentContainer,
-      placement: 'top',
-      interactive: true,
-      trigger: 'manual',
-      showOnCreate: true,
-      arrow: true,
-      appendTo: document.body,
-      theme: theme === 'dark' ? 'nx-dark' : 'nx-light',
-      animation: 'fade',
-      offset: [0, 8],
-      popperOptions: {
-        modifiers: [
-          {
-            name: 'flip',
-            options: {
-              fallbackPlacements: ['bottom'],
-            },
-          },
-        ],
-      },
-      onMount: (instance) => {
-        const box = instance.popper.querySelector('.tippy-box');
-        if (box) {
-          box.addEventListener('mouseenter', () => onMouseEnter?.());
-          box.addEventListener('mouseleave', () => onMouseLeave?.());
-        }
-      },
+      theme,
+      onMouseEnter,
+      onMouseLeave,
     });
 
     return () => {
-      if (tippyRef.current) {
-        tippyRef.current.destroy();
-        tippyRef.current = null;
-      }
-      if (rootRef.current) {
-        rootRef.current.unmount();
-        rootRef.current = null;
-      }
+      popover.destroy();
+      // React refuses to unmount a root while it still runs effects
+      queueMicrotask(() => root?.unmount());
     };
   }, [visible, anchorElement, theme, content, matchedText, captureGroups, lineNumber, isStringContent, onMouseEnter, onMouseLeave]);
 
-  // No visible DOM needed - tippy manages its own DOM
+  // No visible DOM needed - the popover is appended to the body
   return <div className="nx-reference-popover" />;
 });

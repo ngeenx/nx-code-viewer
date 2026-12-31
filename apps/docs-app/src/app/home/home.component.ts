@@ -232,7 +232,7 @@ export class HomeComponent {
 			icon: 'mouse-pointer-click',
 			title: 'Reference popovers',
 			description:
-				'Tippy-powered hovercards for symbols, lazy-loaded on demand.',
+				'Hovercards for symbols, with your own text or component inside.',
 			meta: 'Interactive',
 			image: '/assets/previews/reference-popovers.webp',
 			href: '/examples/interactive-features',

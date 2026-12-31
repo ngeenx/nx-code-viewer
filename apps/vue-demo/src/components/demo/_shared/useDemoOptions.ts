@@ -5,7 +5,7 @@ import type { ShikiThemeName } from '@ngeenx/nx-code-viewer-utils';
 // unlike Angular). This is the SAME chain the angular demos get via
 // globalStyles auto-detection - Tailwind + @ngeenx/nx-code-viewer-theme +
 // @ngeenx/nx-demo-app-theme - so the docs `codeViewerTheme` palette
-// classes (theme-cyberpunk, ...) and tippy popover styles are present.
+// classes (theme-cyberpunk, ...) and reference popover styles are present.
 // Compiled by the Tailwind PostCSS pipeline in `../postcss.config.mjs`.
 import '../../../styles.css';
 

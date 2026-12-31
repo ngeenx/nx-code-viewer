@@ -226,3 +226,30 @@ export const CustomShikiTheme: Story = {
     shikiTheme: 'dracula',
   },
 };
+
+/** Hints on hover: one near the left edge, one on the first line. */
+export const ReferencePopovers: Story = {
+  args: {
+    code: `import { Component, signal } from '@angular/core';
+
+@Component({ selector: 'app-counter', template: '{{ count() }}' })
+export class CounterComponent {
+  readonly count = signal(0);
+}`,
+    language: 'typescript',
+    theme: 'dark',
+    references: [
+      {
+        textMatch: /@Component/g,
+        type: 'info',
+        content:
+          'Decorator that marks a class as an Angular component and provides configuration metadata.',
+      },
+      {
+        textMatch: /signal/g,
+        type: 'info',
+        content: 'A reactive value.',
+      },
+    ],
+  },
+};

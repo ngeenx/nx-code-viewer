@@ -83,9 +83,9 @@ For dark-mode-aware sites, bind `theme` to a signal driven by the
 existing app theme service (the one your nav bar already uses).
 Both server and client read the same source.
 
-**Defer `tippy.js`**. The Angular reference-popover layer lazy-loads
-tippy on first interaction, so SSR-rendered HTML never includes it.
-No extra config required.
+**Popover code loads on demand**. The Angular reference popover loads its
+positioning code on first interaction, so an app without references never
+downloads it. No extra config required.
 
 ::::
 
@@ -268,5 +268,5 @@ fine-grained import patterns and bundle-size table.
 | Stylesheet loads before paint           | First paint shows styled chrome with border + header                               |
 | No hydration warnings                   | Browser console clean on a server-rendered snippet                                 |
 | Same theme on server and client         | View source HTML; the `class` attribute on `<pre>` matches what the client renders |
-| `tippy.js` deferred                     | DevTools Network: tippy loads on first popover hover, not on page load             |
+| Popover code deferred (Angular)         | DevTools Network: a chunk loads on first popover hover, not on page load           |
 | `shiki` tree-shaken (if you customised) | DevTools Coverage: only the languages you use ship to the client                   |
