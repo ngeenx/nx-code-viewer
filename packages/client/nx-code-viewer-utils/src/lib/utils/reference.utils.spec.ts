@@ -86,6 +86,27 @@ describe('processReferences', () => {
 		);
 	});
 
+	it('marks what a reference is, and opens it where it says', () => {
+		const result = processReferences('<span class="line">User</span>', [
+			link({ type: ['link', 'info'], target: '_self', cssClass: 'mine' }),
+		]);
+		const element = render(result.html).querySelector('a');
+
+		expect(element?.className).toBe('nx-ref nx-ref-link nx-ref-info mine');
+		expect(element?.dataset['refTypes']).toBe('link,info');
+		expect(element?.target).toBe('_self');
+	});
+
+	it('opens a link in a new tab when its target is not one a page knows', () => {
+		const result = processReferences('<span class="line">User</span>', [
+			link({ target: '" onmouseover="alert(1)' as never }),
+		]);
+		const element = render(result.html).querySelector('a');
+
+		expect(element?.target).toBe('_blank');
+		expect(element?.hasAttribute('onmouseover')).toBe(false);
+	});
+
 	it('keeps a class name inside its attribute', () => {
 		const result = processReferences('<span class="line">User</span>', [
 			link({ cssClass: 'x" onmouseover="alert(1)' }),
@@ -94,6 +115,25 @@ describe('processReferences', () => {
 		expect(
 			render(result.html).querySelector('a')?.hasAttribute('onmouseover')
 		).toBe(false);
+	});
+
+	it('fills the link with the groups of a pattern that looks around', () => {
+		const result = processReferences('<span class="line">@User (1)</span>', [
+			link({ textMatch: /(?<=@)(\w+)(?= \()/g }),
+		]);
+
+		expect([...result.processedReferences.values()][0]).toMatchObject({
+			captureGroups: ['User'],
+			resolvedLink: 'https://x.dev/User',
+		});
+	});
+
+	it('lists no reference for an empty match, which has nothing to show', () => {
+		const result = processReferences('<span class="line">User</span>', [
+			link({ textMatch: /x*/g }),
+		]);
+
+		expect(result.processedReferences.size).toBe(0);
 	});
 
 	it('takes the first match of a pattern without the global flag', () => {

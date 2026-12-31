@@ -14,6 +14,7 @@ interface TextMatch {
 	readonly start: number;
 	readonly end: number;
 	readonly text: string;
+	readonly groups: readonly string[];
 	readonly config: ReferenceConfig;
 }
 
@@ -261,12 +262,16 @@ function findMatches(
 			(match = regex.exec(plainText)) !== null &&
 			matchCount++ < MAX_MATCHES_PER_LINE
 		) {
-			allMatches.push({
-				start: match.index,
-				end: match.index + match[0].length,
-				text: match[0],
-				config,
-			});
+			// An empty match has no text to wrap.
+			if (match[0].length > 0) {
+				allMatches.push({
+					start: match.index,
+					end: match.index + match[0].length,
+					text: match[0],
+					groups: match.slice(1),
+					config,
+				});
+			}
 			// Without the global flag, exec finds the first match again and again.
 			if (!regex.global) break;
 			if (match[0].length === 0) regex.lastIndex++;
@@ -296,12 +301,14 @@ function createProcessedReference(
 	const id = `ref-${crypto.randomUUID()}`;
 	const config = match.config;
 
-	const captureRegex = config.linkMatch ?? config.textMatch;
-	const captureMatch = new RegExp(
-		captureRegex.source,
-		captureRegex.flags.replace('g', '')
-	).exec(match.text);
-	const captureGroups = captureMatch ? captureMatch.slice(1) : [];
+	const captureGroups = config.linkMatch
+		? (new RegExp(
+				config.linkMatch.source,
+				config.linkMatch.flags.replace('g', '')
+			)
+				.exec(match.text)
+				?.slice(1) ?? [])
+		: match.groups;
 
 	const types = normalizeTypes(config.type);
 	let resolvedLink: string | undefined;
