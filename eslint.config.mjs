@@ -26,6 +26,9 @@ export default [
         {
           enforceBuildableLibDependency: true,
           allow: [],
+          // The Angular viewer loads the popover entry of the utils on demand and
+          // imports the main entry. The rule sees one project, not two entries.
+          checkDynamicDependenciesExceptions: ['@ngeenx/nx-code-viewer-utils'],
           depConstraints: [
             {
               sourceTag: '*',
