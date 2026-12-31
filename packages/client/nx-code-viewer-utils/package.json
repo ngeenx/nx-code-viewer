@@ -11,9 +11,15 @@
       "types": "./src/index.d.ts",
       "import": "./src/index.js",
       "default": "./src/index.js"
+    },
+    "./reference-popover": {
+      "types": "./src/reference-popover.d.ts",
+      "import": "./src/reference-popover.js",
+      "default": "./src/reference-popover.js"
     }
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
     "diff": "^9.0.0",
     "tslib": "^2.3.0"
   },

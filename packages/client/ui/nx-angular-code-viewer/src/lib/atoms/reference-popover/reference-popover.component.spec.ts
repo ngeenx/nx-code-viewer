@@ -160,9 +160,19 @@ describe('ReferencePopoverComponent', () => {
   // ─── cleanup on destroy ───────────────────────────────────────────────────
 
   describe('cleanup on destroy', () => {
-    it('does not throw when destroyed without tippy instance', () => {
+    it('does not throw when destroyed without an open popover', () => {
       const fixture = create({ visible: false });
       expect(() => fixture.destroy()).not.toThrow();
+    });
+
+    it('opens nothing when destroyed while the popover code loads', async () => {
+      const anchorElement = document.body.appendChild(document.createElement('span'));
+      const fixture = create({ visible: true, anchorElement });
+      await fixture.whenStable();
+      fixture.destroy();
+      await new Promise(resolve => setTimeout(resolve, 100));
+      expect(document.querySelector('.nx-reference-popover-root')).toBeNull();
+      anchorElement.remove();
     });
   });
 });

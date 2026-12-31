@@ -1,7 +1,10 @@
 <script lang="ts">
   import { onDestroy, type Component } from 'svelte';
   import type { CodeViewerTheme } from '@ngeenx/nx-code-viewer-utils';
-  import tippy, { type Instance } from 'tippy.js';
+  import {
+    createReferencePopover,
+    type ReferencePopover as PopoverHandle,
+  } from '@ngeenx/nx-code-viewer-utils/reference-popover';
 
   interface Props {
     content: string | Component;
@@ -28,66 +31,41 @@
   }: Props = $props();
 
   let hostRef: HTMLElement | null = $state(null);
-  let tippyInstance: Instance | null = null;
+  let popover: PopoverHandle | null = null;
 
   const isStringContent = $derived(typeof content === 'string');
 
   $effect(() => {
     if (visible && anchorElement) {
       requestAnimationFrame(() => {
-        createTippy(anchorElement);
+        openPopover(anchorElement);
       });
     } else {
-      destroyTippy();
+      closePopover();
     }
   });
 
-  function createTippy(anchor: HTMLElement): void {
+  function openPopover(anchor: HTMLElement): void {
     const contentEl = hostRef?.querySelector('.nx-popover-content') as HTMLElement | null;
     if (!contentEl) return;
 
-    destroyTippy();
+    closePopover();
 
-    tippyInstance = tippy(anchor, {
+    popover = createReferencePopover(anchor, {
       content: contentEl,
-      placement: 'top',
-      interactive: true,
-      trigger: 'manual',
-      showOnCreate: true,
-      arrow: true,
-      appendTo: document.body,
-      theme: theme === 'dark' ? 'nx-dark' : 'nx-light',
-      animation: 'fade',
-      offset: [0, 8],
-      popperOptions: {
-        modifiers: [
-          {
-            name: 'flip',
-            options: {
-              fallbackPlacements: ['bottom'],
-            },
-          },
-        ],
-      },
-      onMount: (instance) => {
-        const box = instance.popper.querySelector('.tippy-box');
-        if (box) {
-          box.addEventListener('mouseenter', () => onMouseEnter());
-          box.addEventListener('mouseleave', () => onMouseLeave());
-        }
-      },
+      theme,
+      onMouseEnter: () => onMouseEnter(),
+      onMouseLeave: () => onMouseLeave(),
     });
   }
 
-  function destroyTippy(): void {
-    if (tippyInstance) {
-      tippyInstance.destroy();
-      tippyInstance = null;
-    }
+  function closePopover(): void {
+    popover?.destroy();
+    popover = null;
   }
 
   onDestroy(() => {
-    destroyTippy();
+    closePopover();
   });
 </script>
 

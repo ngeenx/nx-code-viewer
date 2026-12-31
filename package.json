@@ -121,6 +121,7 @@
 		"vue-tsc": "^3.4.4"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "^1.8.0",
 		"@angular/common": "22.3.4",
 		"@angular/compiler": "22.3.4",
 		"@angular/core": "catalog:",
@@ -163,7 +164,6 @@
 		"rxjs": "~7.8.2",
 		"shiki": "^4.8.2",
 		"svelte-spa-router": "^5.1.0",
-		"tippy.js": "^6.3.7",
 		"vue": "^3.5.48",
 		"vue-router": "^5.7.6"
 	},

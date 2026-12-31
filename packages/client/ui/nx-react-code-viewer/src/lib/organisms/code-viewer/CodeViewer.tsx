@@ -1,6 +1,4 @@
-import React, { memo, useState, useMemo, useEffect, useRef, useCallback, type ComponentType } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
-import tippy, { type Instance as TippyInstance } from 'tippy.js';
+import { memo, useState, useMemo, useEffect, useRef, useCallback, type ComponentType } from 'react';
 import {
   DEFAULT_CODE_VIEWER_CONFIG,
   countLines,
@@ -31,6 +29,7 @@ import { useClipboard } from '../../hooks/useClipboard';
 import { useCodeHighlighter } from '../../hooks/useCodeHighlighter';
 import { processReferences } from '@ngeenx/nx-code-viewer-utils';
 import { CodeHeader } from '../../atoms/code-header';
+import { ReferencePopover } from '../../atoms/reference-popover';
 import { CodeBlock } from '../../molecules/code-block';
 
 interface CodeViewerProps {
@@ -101,8 +100,7 @@ export const CodeViewer = memo(function CodeViewer({
   const [collapsedRangesState, setCollapsedRangesState] = useState<Map<string, CollapsedRangeState>>(new Map());
   const abortControllerRef = useRef<AbortController | null>(null);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const tippyInstanceRef = useRef<TippyInstance | null>(null);
-  const tippyRootRef = useRef<Root | null>(null);
+  const [activePopover, setActivePopover] = useState<{ reference: ProcessedReference; anchorElement: HTMLElement } | null>(null);
 
   const normalizedCode = useMemo(() => {
     return Array.isArray(code) ? code.join('\n') : code;
@@ -209,75 +207,21 @@ export const CodeViewer = memo(function CodeViewer({
     onReferenceClick?.(reference);
   }, [code, onReferenceClick]);
 
-  const destroyTippy = useCallback(() => {
-    if (tippyInstanceRef.current) {
-      tippyInstanceRef.current.destroy();
-      tippyInstanceRef.current = null;
-    }
-    if (tippyRootRef.current) {
-      tippyRootRef.current.unmount();
-      tippyRootRef.current = null;
-    }
-  }, []);
-
-  const showTippy = useCallback((reference: ProcessedReference, anchorElement: HTMLElement) => {
-    destroyTippy();
-
-    const contentContainer = document.createElement('div');
-    contentContainer.className = 'nx-popover-content';
-
-    const content = reference.content;
-    if (typeof content === 'string') {
-      contentContainer.textContent = content;
-    } else if (content) {
-      const ContentComponent = content as ComponentType<any>;
-      tippyRootRef.current = createRoot(contentContainer);
-      tippyRootRef.current.render(
-        React.createElement(ContentComponent, {
-          matchedText: reference.matchedText,
-          captureGroups: reference.captureGroups,
-          lineNumber: reference.lineNumber,
-        })
-      );
-    }
-
-    tippyInstanceRef.current = tippy(anchorElement, {
-      content: contentContainer,
-      placement: 'top',
-      interactive: true,
-      trigger: 'manual',
-      showOnCreate: true,
-      arrow: true,
-      appendTo: document.body,
-      theme: theme === 'dark' ? 'nx-dark' : 'nx-light',
-      animation: 'fade',
-      offset: [0, 8],
-      popperOptions: {
-        modifiers: [{ name: 'flip', options: { fallbackPlacements: ['bottom'] } }],
-      },
-      onMount: (instance) => {
-        const box = instance.popper.querySelector('.tippy-box');
-        if (box) {
-          box.addEventListener('mouseenter', () => {
-            if (hoverTimeoutRef.current) {
-              clearTimeout(hoverTimeoutRef.current);
-              hoverTimeoutRef.current = null;
-            }
-          });
-          box.addEventListener('mouseleave', () => {
-            if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
-            hoverTimeoutRef.current = setTimeout(() => destroyTippy(), 100);
-          });
-        }
-      },
-    });
-  }, [theme, destroyTippy]);
-
-  const handleReferenceHover = useCallback((event: ReferenceHoverEvent) => {
+  const clearHoverTimeout = useCallback(() => {
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
     }
+  }, []);
+
+  // The delay leaves time to move the pointer from the code into the popover
+  const closePopoverSoon = useCallback(() => {
+    clearHoverTimeout();
+    hoverTimeoutRef.current = setTimeout(() => setActivePopover(null), 100);
+  }, [clearHoverTimeout]);
+
+  const handleReferenceHover = useCallback((event: ReferenceHoverEvent) => {
+    clearHoverTimeout();
 
     onReferenceHover?.(event);
 
@@ -285,23 +229,20 @@ export const CodeViewer = memo(function CodeViewer({
 
     if (event.show) {
       hoverTimeoutRef.current = setTimeout(() => {
-        showTippy(event.reference, event.element);
+        setActivePopover({ reference: event.reference, anchorElement: event.element });
       }, 200);
     } else {
-      hoverTimeoutRef.current = setTimeout(() => {
-        destroyTippy();
-      }, 100);
+      closePopoverSoon();
     }
-  }, [onReferenceHover, showTippy, destroyTippy]);
+  }, [onReferenceHover, clearHoverTimeout, closePopoverSoon]);
 
   // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
       if (abortControllerRef.current) abortControllerRef.current.abort();
-      destroyTippy();
     };
-  }, [destroyTippy]);
+  }, []);
 
   const handleCollapsedRangeToggle = useCallback((range: LineRange) => {
     const key = rangeToKey(range);
@@ -393,6 +334,20 @@ export const CodeViewer = memo(function CodeViewer({
           onLineWidgetClick={handleLineWidgetClick}
         />
       </article>
+
+      {activePopover && (
+        <ReferencePopover
+          content={(activePopover.reference.content ?? '') as string | ComponentType<any>}
+          anchorElement={activePopover.anchorElement}
+          theme={theme}
+          visible
+          matchedText={activePopover.reference.matchedText}
+          captureGroups={activePopover.reference.captureGroups}
+          lineNumber={activePopover.reference.lineNumber}
+          onMouseEnter={clearHoverTimeout}
+          onMouseLeave={closePopoverSoon}
+        />
+      )}
     </div>
   );
 });
