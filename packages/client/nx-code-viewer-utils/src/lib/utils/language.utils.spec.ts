@@ -30,6 +30,13 @@ describe('resolveLanguageAlias', () => {
   });
 });
 
+describe('names every object answers to', () => {
+  it('treats them as unknown languages', () => {
+    expect(resolveLanguageAlias('constructor' as any)).toBe('constructor');
+    expect(getLanguageDisplayName('constructor' as any)).toBe('CONSTRUCTOR');
+  });
+});
+
 // ─── getLanguageDisplayName ───────────────────────────────────────────────────
 
 describe('getLanguageDisplayName', () => {

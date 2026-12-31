@@ -1,5 +1,6 @@
 import type { CodeViewerLanguage } from "../types";
 import { LANGUAGE_ALIASES } from "../types";
+import { getOwn } from "./object.utils";
 
 /**
  * Resolves language aliases to their Shiki-compatible equivalents
@@ -9,8 +10,7 @@ import { LANGUAGE_ALIASES } from "../types";
 export function resolveLanguageAlias(
   language: CodeViewerLanguage
 ): CodeViewerLanguage {
-  const alias = LANGUAGE_ALIASES[language as keyof typeof LANGUAGE_ALIASES];
-  return alias ?? language;
+  return getOwn(LANGUAGE_ALIASES, language) ?? language;
 }
 
 /**
@@ -52,5 +52,5 @@ export function getLanguageDisplayName(language: CodeViewerLanguage): string {
     plaintext: "Plain Text",
   } as const;
 
-  return displayNames[language] ?? language.toUpperCase();
+  return getOwn(displayNames, language) ?? language.toUpperCase();
 }
