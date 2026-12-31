@@ -147,6 +147,29 @@ pnpm nx run-many -t build-storybook
 `nx-code-viewer-utils` serves every framework, so it imports none of them.
 Lint refuses such an import, because it would end up in all four bundles.
 
+### Property tests
+
+A rule that holds for every input has a `*.property.spec.ts` next to the code,
+written with [fast-check](https://fast-check.dev) and run by the `test` target.
+Settings and generators come from `@ngeenx/nx-code-viewer-utils/testing`, which
+is not published. `viewer-contracts.ts` there holds the rules all four viewers
+keep, and each package runs them on its own components, so a change to one viewer
+that the others do not follow fails.
+
+The runs and the seed are fixed, so a test run always checks the same inputs.
+Look for new ones with other values, and call Vitest directly, since Nx may
+answer from its cache:
+
+```sh
+cd packages/client/nx-code-viewer-utils
+PBT_RUNS=20000 PBT_SEED=$RANDOM pnpm vitest run property --testTimeout=200000
+```
+
+- A failing property is a finding. Write its smallest input as a plain test
+  first, then fix the code. Do not weaken, skip or retry the property.
+- Break the code in one line and see a new property fail before you commit it.
+- Write beside a generator how often it reaches the cases that matter.
+
 ## Maintenance
 
 Dependencies are maintained with Upkeep, from the policy in
