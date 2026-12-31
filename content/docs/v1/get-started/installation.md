@@ -55,8 +55,8 @@ pnpm add @ngeenx/nx-svelte-code-viewer shiki
 :::
 
 That covers the framework binding, the shared runtime, and the
-Shiki syntax highlighter. No peer-dep surprises. For an opt-in
-tippy.js popover layer and the curated theme pack, see
+Shiki syntax highlighter. No peer-dep surprises. For the curated
+theme pack, see
 [Installation](/docs/v1/get-started/installation).
 
 :::::

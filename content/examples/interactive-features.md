@@ -19,30 +19,6 @@ likely here than on the basic-usage paths. Use them in production with
 care and pin the package version.
 :::
 
-## Install the tippy.js peer
-
-Reference popovers are powered by [tippy.js](https://atomiks.github.io/tippyjs/),
-a small floating-element library. It is declared as an **optional**
-peer of the code viewer so projects that only render plain snippets
-don't pay its bundle cost the import is lazy and won't pull tippy
-into the main chunk until a reference popover actually opens.
-
-If you plan to use this page's features, install the package and
-import its base stylesheet:
-
-```bash
-pnpm add tippy.js
-```
-
-```ts
-// In your app's global stylesheet or root entry point:
-import 'tippy.js/dist/tippy.css';
-```
-
-Without these two pieces installed, the first reference popover that
-tries to open will log a clear error in the console and gracefully
-degrade the rest of the code viewer keeps working.
-
 The code viewer can do more than render a snippet. Two inputs turn it into
 an interactive surface: `references` attaches tooltips and links to
 matched text patterns, and `lineWidgets` injects per-line UI (icons,

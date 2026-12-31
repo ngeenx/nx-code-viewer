@@ -107,8 +107,8 @@ options.
 
 ## Reference popover backed by an API
 
-The `references` input opens a tippy.js popover when the user clicks
-or hovers a token. Wire the popover body to a lookup in your own
+The `references` input opens a popover when the user hovers a
+token. Wire the popover body to a lookup in your own
 backend or a static glossary file:
 
 ```ts

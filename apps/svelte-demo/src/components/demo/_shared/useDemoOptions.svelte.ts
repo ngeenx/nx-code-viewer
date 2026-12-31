@@ -3,7 +3,7 @@
 // `globalStyles`, just like the Vue adapter). This pulls in the same
 // chain the standalone app uses, Tailwind + @ngeenx/nx-code-viewer-theme
 // + @ngeenx/nx-demo-app-theme, so the docs `codeViewerTheme` palette
-// classes (theme-cyberpunk, ...) and tippy popover styles are present.
+// classes (theme-cyberpunk, ...) and reference popover styles are present.
 // Compiled by the Tailwind PostCSS pipeline in `../postcss.config.mjs`.
 import '../../../app.css';
 

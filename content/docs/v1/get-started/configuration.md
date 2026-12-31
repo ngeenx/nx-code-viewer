@@ -60,7 +60,7 @@ single number, a `[from, to]` tuple, or an array mixing both.
 ## Interactive inputs (experimental)
 
 See [Interactive Features](/examples/interactive-features) for the
-full story including the `tippy.js` optional peer dependency.
+full story.
 
 | Input         | Type                | Default | Description                                                                              |
 | ------------- | ------------------- | ------- | ---------------------------------------------------------------------------------------- |
