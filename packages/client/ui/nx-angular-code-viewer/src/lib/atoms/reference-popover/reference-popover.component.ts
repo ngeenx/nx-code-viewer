@@ -134,6 +134,8 @@ export class ReferencePopoverComponent {
       const anchor = this.anchorElement();
       const isVisible = this.visible();
 
+      this.closePopover();
+
       if (isVisible && anchor) {
         afterNextRender(
           () => {
@@ -147,8 +149,6 @@ export class ReferencePopoverComponent {
           },
           { injector: this.injector }
         );
-      } else {
-        this.closePopover();
       }
     });
 
@@ -159,13 +159,6 @@ export class ReferencePopoverComponent {
   }
 
   private async openPopover(anchor: HTMLElement): Promise<void> {
-    const contentEl = this.elementRef.nativeElement.querySelector(
-      '.nx-popover-content'
-    ) as HTMLElement | null;
-    if (!contentEl) return;
-
-    this.closePopover();
-
     const { createReferencePopover } = await import(
       '@ngeenx/nx-code-viewer-utils/reference-popover'
     );
@@ -174,8 +167,14 @@ export class ReferencePopoverComponent {
     if (this.isDestroyed || !this.visible() || this.anchorElement() !== anchor)
       return;
 
-    // Two calls for one anchor can wait for the same import
+    // Brings the content back, so it goes before the search for it. Two calls
+    // for one anchor can wait for the same import.
     this.closePopover();
+
+    const contentEl = this.elementRef.nativeElement.querySelector(
+      '.nx-popover-content'
+    ) as HTMLElement | null;
+    if (!contentEl) return;
 
     this.popover = createReferencePopover(anchor, {
       content: contentEl,

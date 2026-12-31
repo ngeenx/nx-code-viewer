@@ -10,7 +10,7 @@ import {
 import type { CodeViewerTheme } from '../types';
 
 export interface ReferencePopoverOptions {
-	/** Moved into the popover, and removed from the page with it. */
+	/** Moved into the popover, and back to its place when that closes. */
 	readonly content: HTMLElement;
 	readonly theme: CodeViewerTheme;
 	readonly onMouseEnter?: () => void;
@@ -64,6 +64,9 @@ export function createReferencePopover(
 	box.dataset['state'] = 'hidden';
 	box.setAttribute('role', 'tooltip');
 	box.tabIndex = -1;
+	// Holds the place of the content, so a viewer finds it for the next popover
+	const placeholder = doc.createComment('');
+	options.content.replaceWith(placeholder);
 	content.append(options.content);
 	box.append(content, arrowElement);
 	root.append(box);
@@ -139,6 +142,7 @@ export function createReferencePopover(
 		stopFollowing?.();
 		listeners.abort();
 		root.remove();
+		placeholder.replaceWith(options.content);
 		setExpanded(false);
 	}
 

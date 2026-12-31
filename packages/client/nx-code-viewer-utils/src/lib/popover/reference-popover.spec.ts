@@ -279,6 +279,25 @@ describe('createReferencePopover', () => {
 	});
 
 	describe('cleanup', () => {
+		it('puts the content back where it came from', async () => {
+			const host = document.createElement('div');
+			host.innerHTML = '<i></i><p>Hint</p><b></b>';
+			document.body.append(host);
+			const before = host.innerHTML;
+			const popover = create({
+				content: host.querySelector('p') as HTMLElement,
+			});
+			expect(host.querySelector('p')).toBeNull();
+			popover.destroy();
+			expect(host.innerHTML).toBe(before);
+
+			create({ content: host.querySelector('p') as HTMLElement });
+			await settle();
+			press(document.body, 'mouse', 'mousedown');
+			await vi.advanceTimersByTimeAsync(250);
+			expect(host.innerHTML).toBe(before);
+		});
+
 		it('leaves the page at once on destroy', async () => {
 			const popover = create();
 			await settle();

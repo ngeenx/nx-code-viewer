@@ -36,20 +36,21 @@
   const isStringContent = $derived(typeof content === 'string');
 
   $effect(() => {
+    closePopover();
+
     if (visible && anchorElement) {
       requestAnimationFrame(() => {
         openPopover(anchorElement);
       });
-    } else {
-      closePopover();
     }
   });
 
   function openPopover(anchor: HTMLElement): void {
+    // Brings the content back, so it goes before the search for it
+    closePopover();
+
     const contentEl = hostRef?.querySelector('.nx-popover-content') as HTMLElement | null;
     if (!contentEl) return;
-
-    closePopover();
 
     popover = createReferencePopover(anchor, {
       content: contentEl,

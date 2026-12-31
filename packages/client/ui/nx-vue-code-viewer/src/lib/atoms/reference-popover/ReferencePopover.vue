@@ -54,12 +54,12 @@ const componentContent = computed(() => (typeof props.content !== 'string' ? pro
 watch(
   [() => props.anchorElement, () => props.visible],
   async ([anchor, isVisible]) => {
+    closePopover();
+
     if (isVisible && anchor) {
       // Wait for the next tick so the nx-popover-content DOM is rendered
       await new Promise((resolve) => requestAnimationFrame(resolve));
       openPopover(anchor);
-    } else {
-      closePopover();
     }
   },
   { immediate: true },
@@ -70,10 +70,11 @@ onUnmounted(() => {
 });
 
 function openPopover(anchor: HTMLElement): void {
+  // Brings the content back, so it goes before the search for it
+  closePopover();
+
   const contentEl = hostRef.value?.querySelector('.nx-popover-content') as HTMLElement | null;
   if (!contentEl) return;
-
-  closePopover();
 
   popover = createReferencePopover(anchor, {
     content: contentEl,

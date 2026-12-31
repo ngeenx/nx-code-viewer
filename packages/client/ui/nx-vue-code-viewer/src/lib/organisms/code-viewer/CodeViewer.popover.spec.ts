@@ -60,4 +60,32 @@ describe('reference popover', () => {
     unmount();
     await vi.waitFor(() => expect(box()).toBeNull());
   });
+
+  it('moves to the next reference', async () => {
+    const { container } = await open();
+    // jsdom has no layout
+    const rect = (x: number) => () =>
+      ({ x, y: 300, left: x, top: 300, right: x + 40, bottom: 316, width: 40, height: 16 }) as DOMRect;
+    anchor(container, 'signal').getBoundingClientRect = rect(400);
+    anchor(container, 'count').getBoundingClientRect = rect(200);
+    const transform = () => box()?.parentElement?.style.transform;
+
+    send(anchor(container, 'count'), 'mouseover');
+    await vi.waitFor(() => expect(box()?.dataset['state']).toBe('visible'));
+    const atCount = transform();
+    send(anchor(container, 'count'), 'mouseout');
+    await vi.waitFor(() => expect(box()).toBeNull());
+
+    send(anchor(container, 'signal'), 'mouseover');
+    await vi.waitFor(() => expect(box()?.dataset['state']).toBe('visible'));
+    expect(transform()).not.toBe(atCount);
+    send(anchor(container, 'signal'), 'mouseout');
+    send(anchor(container, 'count'), 'mouseover');
+    await vi.waitFor(() => expect(box()?.textContent).toBe('The number shown.'));
+    await vi.waitFor(() => expect(transform()).toBe(atCount));
+
+    expect(document.querySelectorAll('.nx-reference-popover-box')).toHaveLength(1);
+    expect(anchor(container, 'signal').getAttribute('aria-expanded')).toBe('false');
+    expect(anchor(container, 'count').getAttribute('aria-expanded')).toBe('true');
+  });
 });
