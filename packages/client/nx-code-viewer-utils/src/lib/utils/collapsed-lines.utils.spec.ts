@@ -216,6 +216,28 @@ describe("parseDiffCollapsedRanges", () => {
     expect(result[1].startIndex).toBe(10);
   });
 
+  it("merges overlapping ranges, so no hidden line misses its indicator", () => {
+    expect(
+      parseDiffCollapsedRanges([
+        { startIndex: 0, endIndex: 1 },
+        { startIndex: 0, endIndex: 2 },
+        { startIndex: 6, endIndex: 9 },
+        { startIndex: 7, endIndex: 8 },
+      ])
+    ).toEqual([
+      { startIndex: 0, endIndex: 2 },
+      { startIndex: 6, endIndex: 9 },
+    ]);
+  });
+
+  it("keeps ranges that only touch apart", () => {
+    const ranges = [
+      { startIndex: 0, endIndex: 2 },
+      { startIndex: 3, endIndex: 5 },
+    ];
+    expect(parseDiffCollapsedRanges(ranges)).toEqual(ranges);
+  });
+
   it("keeps valid ranges", () => {
     const result = parseDiffCollapsedRanges([{ startIndex: 1, endIndex: 4 }]);
     expect(result).toEqual([{ startIndex: 1, endIndex: 4 }]);
