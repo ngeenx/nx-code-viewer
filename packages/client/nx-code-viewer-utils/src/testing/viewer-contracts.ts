@@ -231,9 +231,11 @@ const diffPropsArb: fc.Arbitrary<DiffViewerContractProps> = fc
 	.chain(source =>
 		fc.constantFrom('unified' as const, 'split' as const).chain(viewMode => {
 			// A row is a line in the unified view and a pair in the split view.
-			const rows = diffHunks(source).flatMap(({ lines }) =>
-				viewMode === 'split' ? toSplitViewLines(lines) : lines
-			).length;
+			const rows = diffHunks(source).reduce(
+				(sum, { lines }) =>
+					sum + (viewMode === 'split' ? toSplitViewLines(lines) : lines).length,
+				0
+			);
 			const indexArb = fc.nat(Math.max(rows - 1, 0));
 			return fc.record({
 				diff: fc.constant(source.diff),
