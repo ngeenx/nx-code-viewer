@@ -44,6 +44,16 @@ describe("matchesLine", () => {
     expect(matchesLine(/TODO/, "normal line", 1)).toBe(false);
   });
 
+  it("matches a line with a global RegExp however often it is asked", () => {
+    const match = /TODO/g;
+    expect([1, 2, 3].map(() => matchesLine(match, "TODO: fix", 1))).toEqual([
+      true,
+      true,
+      true,
+    ]);
+    expect(match.lastIndex).toBe(0);
+  });
+
   it("calls function match with line and lineNumber", () => {
     const fn = vi.fn().mockReturnValue(true);
     matchesLine(fn, "content", 5);
