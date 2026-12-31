@@ -5,7 +5,7 @@
   (mouseleave)="onMouseLeave()">
   @if (isUnifiedView()) {
     <!-- Unified View -->
-    @for (hunk of unifiedViewData(); track hunk.header) {
+    @for (hunk of unifiedViewData(); track $index) {
       <div class="hunk">
         <div class="hunk-header">{{ hunk.header }}</div>
         @for (item of hunk.lines; track item.globalIndex) {
