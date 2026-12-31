@@ -66,6 +66,7 @@ import {
   computed,
   watch,
   nextTick,
+  onMounted,
   onUnmounted,
   createApp,
   type App,
@@ -221,6 +222,14 @@ watch(
     updateInlineInsertWidget();
   }
 );
+
+// The watchers wait for a change. Plain text keeps its first content, so what
+// is drawn over the lines has to be drawn once here.
+onMounted(() => {
+  updateLineStyles();
+  updateAlwaysWidgets();
+  updateInlineInsertWidget();
+});
 
 onUnmounted(() => {
   cleanupInsertWidget();
