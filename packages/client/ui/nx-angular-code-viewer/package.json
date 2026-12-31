@@ -1,6 +1,7 @@
 {
   "name": "@ngeenx/nx-angular-code-viewer",
   "version": "0.0.1",
+  "license": "MIT",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
