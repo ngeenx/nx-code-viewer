@@ -83,7 +83,7 @@ export {
   getExtensionFromLanguage,
   getFileIcon,
   getFileIconUrl,
-  getIconCdnUrl,
+  getIconUrl,
 } from './lib/utils/icon.utils';
 
 // utils/language.utils.ts

@@ -86,17 +86,17 @@ export default defineContentConfig({
         {
           value: 'vue',
           label: 'Vue',
-          icon: 'https://cdn.simpleicons.org/vuedotjs',
+          icon: '/assets/frameworks/vuedotjs.svg',
         },
         {
           value: 'svelte',
           label: 'Svelte',
-          icon: 'https://cdn.simpleicons.org/svelte',
+          icon: '/assets/frameworks/svelte.svg',
         },
         {
           value: 'react',
           label: 'React',
-          icon: 'https://cdn.simpleicons.org/react',
+          icon: '/assets/frameworks/react.svg',
         },
       ],
     },

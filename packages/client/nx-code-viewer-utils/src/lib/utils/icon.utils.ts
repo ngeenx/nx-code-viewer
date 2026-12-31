@@ -1,3 +1,5 @@
+import { FILE_ICON_PATHS } from './file-icons.data';
+
 /**
  * File icon configuration
  */
@@ -5,11 +7,6 @@ export interface FileIconConfig {
   readonly slug: string;
   readonly hex: string;
 }
-
-/**
- * Simple Icons CDN base URL
- */
-const SIMPLE_ICONS_CDN = 'https://cdn.simpleicons.org';
 
 /**
  * Language to file extension mapping for fallback icon detection
@@ -136,13 +133,12 @@ export const FILE_EXTENSION_ICON_MAP: Readonly<Record<string, FileIconConfig>> =
     '.cc': { slug: 'cplusplus', hex: '00599C' },
     '.cxx': { slug: 'cplusplus', hex: '00599C' },
     '.hpp': { slug: 'cplusplus', hex: '00599C' },
-    '.cs': { slug: 'csharp', hex: '512BD4' },
+    '.cs': { slug: 'dotnet', hex: '512BD4' },
 
     // Shell
     '.sh': { slug: 'gnubash', hex: '4EAA25' },
     '.bash': { slug: 'gnubash', hex: '4EAA25' },
     '.zsh': { slug: 'zsh', hex: 'F15A24' },
-    '.ps1': { slug: 'powershell', hex: '5391FE' },
 
     // DevOps
     '.dockerfile': { slug: 'docker', hex: '2496ED' },
@@ -165,11 +161,10 @@ export const FILE_EXTENSION_ICON_MAP: Readonly<Record<string, FileIconConfig>> =
   } as const;
 
 /**
- * Special filename to icon mapping (for files without extensions)
+ * Special filename to icon mapping, with the names in lower case
  */
 export const FILENAME_ICON_MAP: Readonly<Record<string, FileIconConfig>> = {
-  Dockerfile: { slug: 'docker', hex: '2496ED' },
-  Makefile: { slug: 'gnu', hex: 'A42E2B' },
+  dockerfile: { slug: 'docker', hex: '2496ED' },
   'package.json': { slug: 'npm', hex: 'CB3837' },
   'tsconfig.json': { slug: 'typescript', hex: '3178C6' },
   'angular.json': { slug: 'angular', hex: 'DD0031' },
@@ -241,25 +236,30 @@ export function getExtensionFromFilename(filename: string): string | null {
 }
 
 /**
- * Generates a CDN URL for a Simple Icons icon
- * @param slug - Simple Icons slug (e.g., 'typescript')
+ * Builds the address of a file icon as a data URL, so no request leaves the
+ * page. A page with a content security policy allows it with `img-src data:`.
+ * @param slug - Simple Icons slug used in the icon maps (e.g., 'typescript')
  * @param color - Optional hex color (without #)
- * @returns CDN URL for the icon
+ * @returns Data URL of the icon, or an empty string for an unknown slug
  */
-export function getIconCdnUrl(slug: string, color?: string): string {
-  if (!slug) {
+export function getIconUrl(slug: string, color?: string): string {
+  const path: unknown = FILE_ICON_PATHS[slug];
+  // A name such as "constructor" reads a function from the prototype.
+  if (typeof path !== 'string') {
     return '';
   }
 
-  const baseUrl = `${SIMPLE_ICONS_CDN}/${slug}`;
-  return color ? `${baseUrl}/${color}` : baseUrl;
+  const fill = color ? ` fill="#${color}"` : '';
+  return `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"${fill}><path d="${path}"/></svg>`
+  )}`;
 }
 
 /**
- * Gets the CDN URL for a file icon based on extension
+ * Gets the URL for a file icon based on extension
  * @param fileExtensionOrName - File extension or filename
  * @param customColor - Optional custom color override
- * @returns CDN URL or null if no icon found
+ * @returns Data URL or null if no icon found
  */
 export function getFileIconUrl(
   fileExtensionOrName: string,
@@ -270,5 +270,5 @@ export function getFileIconUrl(
     return null;
   }
 
-  return getIconCdnUrl(iconConfig.slug, customColor ?? iconConfig.hex);
+  return getIconUrl(iconConfig.slug, customColor ?? iconConfig.hex);
 }

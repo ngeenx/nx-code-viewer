@@ -1,8 +1,10 @@
+import * as simpleIcons from 'simple-icons';
+import { FILE_ICON_PATHS } from './file-icons.data';
 import { describe, it, expect } from 'vitest';
 import {
   getExtensionFromLanguage,
   getExtensionFromFilename,
-  getIconCdnUrl,
+  getIconUrl,
   getFileIcon,
   getFileIconUrl,
   LANGUAGE_TO_EXTENSION_MAP,
@@ -76,23 +78,37 @@ describe('getExtensionFromFilename', () => {
   });
 });
 
-// ─── getIconCdnUrl ────────────────────────────────────────────────────────────
+// ─── getIconUrl ────────────────────────────────────────────────────────────
 
-describe('getIconCdnUrl', () => {
-  it('returns empty string for empty slug', () => {
-    expect(getIconCdnUrl('')).toBe('');
+describe('getIconUrl', () => {
+  it('returns an empty string for an empty or unknown slug', () => {
+    expect(getIconUrl('')).toBe('');
+    expect(getIconUrl('constructor')).toBe('');
   });
 
-  it('returns base CDN URL without color', () => {
-    expect(getIconCdnUrl('typescript')).toBe(
-      'https://cdn.simpleicons.org/typescript'
-    );
+  it('holds the drawing itself', () => {
+    const url = getIconUrl('typescript', '3178C6');
+    expect(url.startsWith('data:image/svg+xml,')).toBe(true);
+    expect(decodeURIComponent(url)).toContain('fill="#3178C6"><path d="M');
   });
 
-  it('appends color when provided', () => {
-    expect(getIconCdnUrl('typescript', '3178C6')).toBe(
-      'https://cdn.simpleicons.org/typescript/3178C6'
+  it('leaves the color out when none is given', () => {
+    expect(decodeURIComponent(getIconUrl('typescript'))).not.toContain('fill');
+  });
+
+  it('matches the installed simple-icons for every icon of the maps', () => {
+    const icons = new Map(
+      Object.values(simpleIcons).map(icon => [icon.slug, icon.path])
     );
+    const slugs = new Set(
+      [FILE_EXTENSION_ICON_MAP, FILENAME_ICON_MAP].flatMap(map =>
+        Object.values(map).map(icon => icon.slug)
+      )
+    );
+    expect(Object.keys(FILE_ICON_PATHS)).toEqual([...slugs].sort());
+    for (const slug of slugs) {
+      expect(FILE_ICON_PATHS[slug]).toBe(icons.get(slug));
+    }
   });
 });
 
@@ -140,24 +156,12 @@ describe('getFileIcon', () => {
     }
   });
 
-  it('resolves lowercase-invariant FILENAME_ICON_MAP keys', () => {
-    // getFileIcon lowercases the input before checking FILENAME_ICON_MAP, so only
-    // keys that are already lowercase will be found via that path.
-    // Keys like "Dockerfile" and "Makefile" are stored with mixed case and must be
-    // passed with exact casing (or resolved via the extension fallback).
-    const lowercaseOnlyKeys = Object.keys(FILENAME_ICON_MAP).filter(
-      (k) => k === k.toLowerCase()
-    );
-    for (const name of lowercaseOnlyKeys) {
-      expect(getFileIcon(name)).not.toBeNull();
+  it('finds every special filename in any case', () => {
+    for (const name of Object.keys(FILENAME_ICON_MAP)) {
+      expect(getFileIcon(name)).toBe(FILENAME_ICON_MAP[name]);
+      expect(getFileIcon(name.toUpperCase())).toBe(FILENAME_ICON_MAP[name]);
     }
-  });
-
-  it('returns null for "Dockerfile" because getFileIcon lowercases input before map lookup', () => {
-    // getFileIcon normalizes to lowercase ("dockerfile") before checking FILENAME_ICON_MAP,
-    // whose key is "Dockerfile" (capitalized). The normalized string won't match, so the
-    // result falls through to the extension extractor which also yields null for "dockerfile".
-    expect(getFileIcon('Dockerfile')).toBeNull();
+    expect(getFileIcon('Dockerfile')?.slug).toBe('docker');
   });
 });
 
@@ -168,13 +172,13 @@ describe('getFileIconUrl', () => {
     expect(getFileIconUrl('.xyz')).toBeNull();
   });
 
-  it('returns full CDN URL with default hex for known extension', () => {
+  it('returns the icon in its default color for known extension', () => {
     const url = getFileIconUrl('.ts');
-    expect(url).toBe('https://cdn.simpleicons.org/typescript/3178C6');
+    expect(url).toBe(getIconUrl('typescript', '3178C6'));
   });
 
   it('uses custom color override when provided', () => {
     const url = getFileIconUrl('.ts', 'FF0000');
-    expect(url).toBe('https://cdn.simpleicons.org/typescript/FF0000');
+    expect(url).toBe(getIconUrl('typescript', 'FF0000'));
   });
 });

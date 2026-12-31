@@ -137,8 +137,11 @@ pnpm nx test nx-code-viewer-utils
 
 # Everything a change should pass. The Next.js and Nuxt demos install on
 # their own, and the plugins belong to the shared submodule.
-pnpm nx run-many -t build lint test typecheck build-storybook \
+pnpm nx run-many -t build lint test typecheck \
   --exclude='*-plugin,nextjs-demo,nuxt-demo'
+
+# After the build, which empties the folder the Storybooks are written to
+pnpm nx run-many -t build-storybook
 ```
 
 `nx-code-viewer-utils` serves every framework, so it imports none of them.
@@ -163,6 +166,8 @@ node ../ngeen-platform/dist/packages/devtools/ngn-upkeep-cli-bin/upkeep.cjs \
 - Update the `nx` group before `angular`: an older Nx cannot read a newer
   Angular toolchain. Keep Angular on the version Crylith uses, since the docs
   app shares its packages.
+- After an update of `simple-icons`, or a new entry in the icon maps, run
+  `node tools/scripts/generate-file-icons.mts`. A spec fails until it ran.
 - `renovate.json` and `osv-scanner.toml` are generated from the policy.
 - A security override is a range in `pnpm-workspace.yaml` with a dated entry
   under `exceptions`. Remove both when the parent package moves on.
@@ -171,4 +176,5 @@ node ../ngeen-platform/dist/packages/devtools/ngn-upkeep-cli-bin/upkeep.cjs \
 
 ## License
 
-MIT
+[MIT](LICENSE). The file icons come from
+[Simple Icons](https://simpleicons.org) (CC0 1.0).

@@ -125,9 +125,9 @@ export class HomeComponent {
 	readonly frameworkIcons: Readonly<Record<string, string>> = {
 		Angular:
 			'https://angular.dev/assets/images/press-kit/angular_icon_gradient.gif',
-		Vue: 'https://cdn.simpleicons.org/vuedotjs',
-		Svelte: 'https://cdn.simpleicons.org/svelte',
-		React: 'https://cdn.simpleicons.org/react',
+		Vue: '/assets/frameworks/vuedotjs.svg',
+		Svelte: '/assets/frameworks/svelte.svg',
+		React: '/assets/frameworks/react.svg',
 	};
 
 	iconFor(label: string): string | undefined {
